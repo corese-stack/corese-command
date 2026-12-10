@@ -19,10 +19,7 @@ permissions:
 
 jobs:
   Continuous-Integration-Actions:
-    runs-on: [self-hosted, corese-stack-ubuntu-24]
-
-    env:
-      PACKAGE_TOKEN: ${{ secrets.JLS_TOKEN }}
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) && 'ubuntu-latest' || fromJSON('["self-hosted", "corese-stack-ubuntu-24"]') }}
 
     steps:
       - name: Checkout sources
@@ -60,6 +57,7 @@ jobs:
 
       - name: Add coverage to PR
         id: jacoco
+        if: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) }}
         uses: madrapps/jacoco-report@v1.7.0
         with:
           paths: |
@@ -76,7 +74,7 @@ jobs:
 
       - name: Publish Test Results
         uses: EnricoMi/publish-unit-test-result-action/linux@v2
-        if: always()
+        if: ${{ always() && !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) }}
         with:
           files: |
             build/test-results/**/*.xml
