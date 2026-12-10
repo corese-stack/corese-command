@@ -10,11 +10,14 @@
 - Reorganized format handling classes and package structure.
 - Added wrapper classes to encapsulate Corese-Core functionality.
 - Standardized error messages and improved code documentation.
+- Updated Flatpak runtime to Freedesktop Platform `26.08`.
+- Derived `--version` output directly from the Gradle build version.
 
 ### Fixed
 
 - Fixed inconsistent error handling across commands.
 - Improved test reliability and code quality.
+- Properly closed input streams, enforced UTF-8 encoding when loading SPARQL queries, and added connect/read timeouts for remote RDF and SPARQL URLs.
 
 ## Version 4.6.2 - 2025-08-01
 
