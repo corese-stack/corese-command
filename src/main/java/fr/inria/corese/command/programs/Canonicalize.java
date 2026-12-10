@@ -59,13 +59,13 @@ public class Canonicalize extends AbstractInputCommand {
                     new CanonicalExporter(this.spec, this.verbose, this.output);
             rdfCanonicalizer.export(graph, this.canonicalAlgo);
 
-            return AbstractCommand.ERROR_EXIT_CODE_SUCCESS;
+            return AbstractCommand.EXIT_CODE_SUCCESS;
         } catch (CoreseCommandException e) {
             this.spec.commandLine().getErr().println("Error: " + e.getMessage());
             if (this.verbose && e.getCause() != null) {
                 e.printStackTrace(this.spec.commandLine().getErr());
             }
-            return AbstractCommand.ERROR_EXIT_CODE_ERROR;
+            return AbstractCommand.EXIT_CODE_ERROR;
         }
     }
 }

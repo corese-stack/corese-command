@@ -56,13 +56,13 @@ public class Convert extends AbstractInputCommand {
             RdfExporter rdfExporter = new RdfExporter(this.spec, this.verbose, this.output);
             rdfExporter.export(graph, this.outputFormat);
 
-            return AbstractCommand.ERROR_EXIT_CODE_SUCCESS;
+            return AbstractCommand.EXIT_CODE_SUCCESS;
         } catch (CoreseCommandException e) {
             this.spec.commandLine().getErr().println("Error: " + e.getMessage());
             if (this.verbose && e.getCause() != null) {
                 e.printStackTrace(this.spec.commandLine().getErr());
             }
-            return AbstractCommand.ERROR_EXIT_CODE_ERROR;
+            return AbstractCommand.EXIT_CODE_ERROR;
         }
     }
 }

@@ -187,6 +187,20 @@ tasks.build {
 
 // Configure Jacoco test report task to depend on the test task,
 // so reports are generated after tests run successfully.
+val generateVersionProperties by tasks.registering {
+    val generatedResourcesDir = layout.buildDirectory.dir("generated/resources/version")
+    outputs.dir(generatedResourcesDir)
+    doLast {
+        val outDir = generatedResourcesDir.get().asFile
+        outDir.mkdirs()
+        outDir.resolve("corese-command.properties").writeText("version=${Meta.version}\n")
+    }
+}
+
+tasks.processResources {
+    from(generateVersionProperties)
+}
+
 tasks.jacocoTestReport {
     dependsOn(tasks.test)
 

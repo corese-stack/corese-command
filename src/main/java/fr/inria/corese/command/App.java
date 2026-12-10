@@ -28,6 +28,12 @@ import picocli.CommandLine.Help.ColorScheme;
 public final class App implements Runnable {
 
     public static void main(String[] args) {
+        int exitCode = createCommandLine().execute(args);
+        System.exit(exitCode);
+    }
+
+    /** Creates and configures the root Picocli {@link CommandLine} instance. */
+    public static CommandLine createCommandLine() {
         // Define the color scheme
         ColorScheme colorScheme =
                 new ColorScheme.Builder()
@@ -44,11 +50,11 @@ public final class App implements Runnable {
 
         // Hide the generate-completion command
         CommandLine gen = commandLine.getSubcommands().get("generate-completion");
-        gen.getCommandSpec().usageMessage().hidden(true);
+        if (gen != null) {
+            gen.getCommandSpec().usageMessage().hidden(true);
+        }
 
-        // Execute the command
-        int exitCode = commandLine.execute(args);
-        System.exit(exitCode);
+        return commandLine;
     }
 
     @Override

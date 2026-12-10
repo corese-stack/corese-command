@@ -41,7 +41,7 @@ class QueryEndpointTest {
     private static WireMockServer wireMockServer;
 
     // Server informations
-    private final String serverUrl = "http://localhost:8080/sparql";
+    private static String serverUrl;
     private final String graphUri = "http://example.orgraphUrig/graph";
     // Query
     private static final String QUERY_SPO = "SELECT * WHERE { ?s ?p ?o }";
@@ -58,9 +58,11 @@ class QueryEndpointTest {
 
     @BeforeAll
     static void initializeWireMockServer() {
-        wireMockServer = new WireMockServer(WireMockConfiguration.options().port(8080));
+        wireMockServer = new WireMockServer(WireMockConfiguration.options().dynamicPort());
 
         wireMockServer.start();
+        com.github.tomakehurst.wiremock.client.WireMock.configureFor("localhost", wireMockServer.port());
+        serverUrl = "http://localhost:" + wireMockServer.port() + "/sparql";
 
         // Get
         wireMockServer.stubFor(

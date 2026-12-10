@@ -5,14 +5,19 @@ import fr.inria.corese.command.utils.InputTypeDetector;
 
 import picocli.CommandLine.Model.CommandSpec;
 
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.net.URLConnection;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 /** Utility class to load SPARQL queries. */
 public class SparqlQueryLoader {
+
+    private static final int CONNECT_TIMEOUT_MS = 10_000;
+    private static final int READ_TIMEOUT_MS = 30_000;
 
     // Command specification
     private CommandSpec spec;
@@ -90,21 +95,19 @@ public class SparqlQueryLoader {
      * @return The loaded query.
      */
     private String loadFromFile(Path path) {
-        InputStream inputStream;
-        try {
-            inputStream = new FileInputStream(path.toString());
-        } catch (FileNotFoundException e) {
+        String query;
+        try (InputStream inputStream = Files.newInputStream(path)) {
+            query = this.loadFromInputStream(inputStream);
+        } catch (IOException e) {
             throw new IllegalArgumentException(
                     "Failed to open SPARQL query file: " + path.toString(), e);
         }
-
-        String query = this.loadFromInputStream(inputStream);
 
         if (this.verbose) {
             this.spec
                     .commandLine()
                     .getErr()
-                    .println("Loaded SPAQRL query file: " + path.toString());
+                    .println("Loaded SPARQL query file: " + path.toString());
         }
 
         return query;
@@ -117,15 +120,18 @@ public class SparqlQueryLoader {
      * @return The loaded query.
      */
     private String loadFromUrl(URL url) {
-        InputStream inputStream;
+        String query;
         try {
-            inputStream = url.openStream();
-        } catch (Exception e) {
+            URLConnection connection = url.openConnection();
+            connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+            connection.setReadTimeout(READ_TIMEOUT_MS);
+            try (InputStream inputStream = connection.getInputStream()) {
+                query = this.loadFromInputStream(inputStream);
+            }
+        } catch (IOException e) {
             throw new IllegalArgumentException(
                     "Failed to open SPARQL query file: " + url.toString(), e);
         }
-
-        String query = this.loadFromInputStream(inputStream);
 
         if (this.verbose) {
             this.spec.commandLine().getErr().println("Loaded SPARQL query file: " + url.toString());
@@ -142,7 +148,7 @@ public class SparqlQueryLoader {
      */
     private String loadFromInputStream(InputStream inputStream) {
         try {
-            return new String(inputStream.readAllBytes());
+            return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
         } catch (Exception e) {
             throw new IllegalArgumentException("Failed to read SPARQL query from input stream", e);
         }

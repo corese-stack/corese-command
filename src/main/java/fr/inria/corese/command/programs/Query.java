@@ -72,13 +72,13 @@ public class Query extends AbstractInputCommand {
                     new SparqlResultExporter(this.spec, this.verbose, this.output);
             exporter.export(mappings, graph, this.resultFormat);
 
-            return AbstractCommand.ERROR_EXIT_CODE_SUCCESS;
+            return AbstractCommand.EXIT_CODE_SUCCESS;
         } catch (CoreseCommandException e) {
             this.spec.commandLine().getErr().println("Error: " + e.getMessage());
             if (this.verbose && e.getCause() != null) {
                 e.printStackTrace(this.spec.commandLine().getErr());
             }
-            return AbstractCommand.ERROR_EXIT_CODE_ERROR;
+            return AbstractCommand.EXIT_CODE_ERROR;
         }
     }
 

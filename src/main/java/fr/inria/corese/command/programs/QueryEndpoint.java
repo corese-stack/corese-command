@@ -108,16 +108,16 @@ public class QueryEndpoint extends AbstractCommand {
 
         } catch (IOException e) {
             this.spec.commandLine().getErr().println("Error: " + e.getMessage());
-            return AbstractCommand.ERROR_EXIT_CODE_ERROR;
+            return AbstractCommand.EXIT_CODE_ERROR;
         } catch (CoreseCommandException e) {
             this.spec.commandLine().getErr().println("Error: " + e.getMessage());
             if (this.verbose && e.getCause() != null) {
                 e.printStackTrace(this.spec.commandLine().getErr());
             }
-            return AbstractCommand.ERROR_EXIT_CODE_ERROR;
+            return AbstractCommand.EXIT_CODE_ERROR;
         }
 
-        return AbstractCommand.ERROR_EXIT_CODE_SUCCESS;
+        return AbstractCommand.EXIT_CODE_SUCCESS;
     }
 
     /**

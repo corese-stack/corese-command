@@ -16,6 +16,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.net.URLConnection;
 import java.nio.file.Path;
 
 /** Utility class to load RDF data into a Corese Graph. */
@@ -119,13 +120,16 @@ public class RdfLoader {
         }
 
         // Load RDF data from URL
-        InputStream inputStream;
         try {
-            inputStream = url.openStream();
+            URLConnection connection = url.openConnection();
+            connection.setConnectTimeout(10_000);
+            connection.setReadTimeout(30_000);
+            try (InputStream inputStream = connection.getInputStream()) {
+                this.loadFromInputStream(inputStream, inputFormat);
+            }
         } catch (IOException e) {
             throw new RdfLoadException("Failed to open URL: " + url.toString(), e);
         }
-        this.loadFromInputStream(inputStream, inputFormat);
 
         if (this.verbose) {
             this.spec.commandLine().getErr().println("Loaded file: " + url.toString());

@@ -23,8 +23,8 @@ public abstract class AbstractCommand implements Callable<Integer> {
     // ===== Constants =====
 
     // Exit codes
-    protected static final int ERROR_EXIT_CODE_SUCCESS = 0;
-    protected static final int ERROR_EXIT_CODE_ERROR = 1;
+    protected static final int EXIT_CODE_SUCCESS = 0;
+    protected static final int EXIT_CODE_ERROR = 1;
 
     // ===== Options =====
 

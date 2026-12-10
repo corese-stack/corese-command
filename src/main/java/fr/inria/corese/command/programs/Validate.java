@@ -38,7 +38,7 @@ public class Validate extends AbstractInputCommand {
                             + " :@|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
             converter = RdfInputFormatConverter.class,
             completionCandidates = RdfInputFormatCandidates.class)
-    private RdfInputFormat reportFormat = null;
+    private RdfInputFormat shapesFormat = null;
 
     @Option(
             names = {"-s", "--shapes"},
@@ -74,7 +74,7 @@ public class Validate extends AbstractInputCommand {
             // Load shapes file(s)
             CoreseRdfGraph shapesGraph = new CoreseRdfGraph();
             RdfLoader shapesLoader = new RdfLoader(this.spec, this.verbose, shapesGraph);
-            shapesLoader.load(this.shaclShapes, this.reportFormat, false);
+            shapesLoader.load(this.shaclShapes, this.shapesFormat, false);
 
             // Check if shapes graph contains SHACL shapes
             if (!CoreseShaclValidator.containsShaclShapes(shapesGraph)) {
@@ -88,13 +88,13 @@ public class Validate extends AbstractInputCommand {
             RdfExporter rdfExporter = new RdfExporter(this.spec, this.verbose, this.output);
             rdfExporter.export(reportGraph, this.outputFormat);
 
-            return AbstractCommand.ERROR_EXIT_CODE_SUCCESS;
+            return AbstractCommand.EXIT_CODE_SUCCESS;
         } catch (CoreseCommandException e) {
             this.spec.commandLine().getErr().println("Error: " + e.getMessage());
             if (this.verbose && e.getCause() != null) {
                 e.printStackTrace(this.spec.commandLine().getErr());
             }
-            return AbstractCommand.ERROR_EXIT_CODE_ERROR;
+            return AbstractCommand.EXIT_CODE_ERROR;
         }
     }
 
