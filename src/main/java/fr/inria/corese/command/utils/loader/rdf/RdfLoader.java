@@ -61,6 +61,7 @@ public class RdfLoader {
         // If no input is provided, load from standard input
         if (inputs == null || inputs.length == 0) {
             this.loadFromStdin(inputFormat);
+            return;
         }
 
         for (String input : inputs) {
@@ -224,7 +225,7 @@ public class RdfLoader {
 
             throw new InputFormatException(
                     "The input format cannot be automatically determined. Please specify the input"
-                            + " format with the option -if.");
+                            + " format with the option -f (--input-format).");
         } else {
             try {
                 loader.parse(inputStream, inputFormat);

@@ -869,4 +869,23 @@ class ConvertTest {
                                 RdfInputFormat.JSONLD,
                                 false));
     }
+
+    @Test
+    void testConvertFromStdin() {
+        java.io.InputStream originalIn = System.in;
+        String turtle = "@prefix ex: <http://example.org/> .\nex:a ex:b ex:c .\n";
+        System.setIn(
+                new java.io.ByteArrayInputStream(
+                        turtle.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        try {
+            int exitCode = cmd.execute("-f", "turtle", "-r", "ntriples");
+            assertEquals(0, exitCode);
+            assertTrue(
+                    out.toString()
+                            .contains("<http://example.org/a> <http://example.org/b> <http://example.org/c> ."));
+            assertTrue(err.toString().isEmpty());
+        } finally {
+            System.setIn(originalIn);
+        }
+    }
 }
