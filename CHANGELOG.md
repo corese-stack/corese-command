@@ -5,7 +5,7 @@
 
 ### Changed
 
-- **Breaking**: Cleaned up CLI option aliases across commands for consistency (`--result-format` replaced by `--output-format` in `query`; removed redundant `-if`, `-of`, `-sf`, and `-ca` aliases; freed `-i` in `query-endpoint` by keeping only `--ignore-query-validation`).
+- **Breaking**: Cleaned up CLI option aliases across commands for consistency (`--result-format` replaced by `--output-format` in `query`; removed redundant `-if`, `-of`, `-sf`, and `-ca` aliases; replaced `-a` with `-r` in `query-endpoint`; replaced `-r` with `-a` in `canonicalize`; freed `-i` in `query-endpoint` by keeping only `--ignore-query-validation`).
 - Major code refactoring to improve code quality and maintainability.
 - Introduced custom exception hierarchy for better error handling.
 - Reorganized format handling classes and package structure.
