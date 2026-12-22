@@ -1266,4 +1266,31 @@ class QueryTest {
         assertTrue(content.contains("."), "Expected Turtle output ending with '.'");
         assertTrue(err.toString().isEmpty());
     }
+
+    @Test
+    void testRefusesOverwritingInputDataWithImplicitConstructFormat() throws IOException {
+        Path tempDir = java.nio.file.Files.createTempDirectory("corese-query-test");
+        Path dataFile = tempDir.resolve("data.ttl");
+        String originalData = "@prefix ex: <http://example.org/> .\nex:a ex:b ex:c .\n";
+        java.nio.file.Files.writeString(dataFile, originalData);
+        Path outputWithoutExt = tempDir.resolve("data");
+
+        try {
+            int exitCode =
+                    cmd.execute(
+                            "-i",
+                            dataFile.toString(),
+                            "-q",
+                            "CONSTRUCT WHERE { ?s ?p ?o }",
+                            "-o",
+                            outputWithoutExt.toString());
+
+            assertNotEquals(0, exitCode);
+            assertTrue(err.toString().contains("Input path cannot be same as output path"));
+            assertEquals(originalData, java.nio.file.Files.readString(dataFile));
+        } finally {
+            java.nio.file.Files.deleteIfExists(dataFile);
+            java.nio.file.Files.deleteIfExists(tempDir);
+        }
+    }
 }

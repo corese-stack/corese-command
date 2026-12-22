@@ -69,6 +69,15 @@ public class Query extends AbstractInputCommand {
             // Execute the query
             CoreseSparqlResult mappings = this.execute(graph, query);
 
+            // Check overwrite protection with the effective output format (handles implicit format)
+            OutputFormat effectiveFormat =
+                    this.resultFormat != null
+                            ? this.resultFormat
+                            : (mappings.isUpdate() || mappings.isConstruct() || mappings.isDescribe()
+                                    ? OutputFormat.TURTLE
+                                    : OutputFormat.MARKDOWN);
+            this.checkOutputDoesNotOverwrite(this.inputsRdfData, effectiveFormat);
+
             // Export the result
             SparqlResultExporter exporter =
                     new SparqlResultExporter(this.spec, this.verbose, this.output);
