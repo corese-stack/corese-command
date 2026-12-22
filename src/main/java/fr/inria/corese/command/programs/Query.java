@@ -122,8 +122,17 @@ public class Query extends AbstractInputCommand {
         }
 
         try {
+            long startNs = System.nanoTime();
             CoreseSparqlQuery sparqlQuery = new CoreseSparqlQuery(query);
-            return sparqlQuery.execute(graph);
+            CoreseSparqlResult result = sparqlQuery.execute(graph);
+            if (this.verbose) {
+                long elapsedMs = (System.nanoTime() - startNs) / 1_000_000L;
+                this.spec
+                        .commandLine()
+                        .getErr()
+                        .println("Query completed in " + elapsedMs + " ms");
+            }
+            return result;
         } catch (Exception e) {
             throw new SparqlExecutionException(
                     "Error when executing SPARQL query : " + e.getMessage(), e);

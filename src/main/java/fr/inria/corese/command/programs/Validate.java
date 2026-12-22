@@ -127,7 +127,16 @@ public class Validate extends AbstractInputCommand {
 
         CoreseShaclValidator shacl = new CoreseShaclValidator(dataGraph);
         try {
-            return shacl.eval(shapesGraph);
+            long startNs = System.nanoTime();
+            CoreseRdfGraph report = shacl.eval(shapesGraph);
+            if (this.verbose) {
+                long elapsedMs = (System.nanoTime() - startNs) / 1_000_000L;
+                this.spec
+                        .commandLine()
+                        .getErr()
+                        .println("SHACL validation completed in " + elapsedMs + " ms");
+            }
+            return report;
         } catch (Exception e) {
             throw new ValidationException(
                     "Error while evaluating SHACL shapes: " + e.getMessage(), e);

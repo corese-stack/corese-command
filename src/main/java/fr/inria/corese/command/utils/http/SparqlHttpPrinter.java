@@ -177,12 +177,20 @@ public class SparqlHttpPrinter {
 
         for (Pair<String, String> header : headers) {
             String key = normalizeHeaderKey(header.getKey());
+            String value = isSensitiveHeader(key) ? "[REDACTED]" : header.getValue();
             normalized
                     .computeIfAbsent(key, k -> new StringBuilder())
-                    .append(header.getValue())
+                    .append(value)
                     .append(",");
         }
         return normalized;
+    }
+
+    private boolean isSensitiveHeader(String normalizedKey) {
+        return "Authorization".equalsIgnoreCase(normalizedKey)
+                || "Proxy-Authorization".equalsIgnoreCase(normalizedKey)
+                || "Cookie".equalsIgnoreCase(normalizedKey)
+                || "Set-Cookie".equalsIgnoreCase(normalizedKey);
     }
 
     /**
@@ -262,7 +270,11 @@ public class SparqlHttpPrinter {
             for (Map.Entry<String, List<Object>> entry : headers.entrySet()) {
                 String key = normalizeHeaderKey(entry.getKey());
                 String value =
-                        String.join(", ", entry.getValue().stream().map(Object::toString).toList());
+                        isSensitiveHeader(key)
+                                ? "[REDACTED]"
+                                : String.join(
+                                        ", ",
+                                        entry.getValue().stream().map(Object::toString).toList());
                 err.println("  " + key + ": " + value);
             }
         }

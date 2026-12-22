@@ -120,10 +120,11 @@ public abstract class AbstractExporter {
                     .commandLine()
                     .getErr()
                     .println(
-                            "Exported result in file: "
+                            "Exported result to file: "
                                     + path.toString()
-                                    + " with format: "
-                                    + exportFormat.getName());
+                                    + " ("
+                                    + exportFormat.getName()
+                                    + ")");
         }
     }
 
@@ -152,7 +153,10 @@ public abstract class AbstractExporter {
         if (verbose) {
             spec.commandLine()
                     .getErr()
-                    .println("Exported result to standard output with format: " + exportFormat.getName());
+                    .println(
+                            "Exported result to standard output ("
+                                    + exportFormat.getName()
+                                    + ")");
         }
     }
 
