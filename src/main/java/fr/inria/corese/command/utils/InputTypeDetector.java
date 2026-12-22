@@ -91,8 +91,17 @@ public class InputTypeDetector {
          * 2) contains no whitespace (typical for file names)
          */
         boolean isSingleLine = !input.contains("\n");
-        boolean hasWhitespace = input.matches(".*\\s+.*");
-        boolean looksLikePath = input.matches(".*[\\\\/].*") // slash or back-slash
+        boolean hasWhitespace =
+                input.chars()
+                        .anyMatch(
+                                c ->
+                                        c == ' '
+                                                || c == '\t'
+                                                || c == '\n'
+                                                || c == '\r'
+                                                || c == '\f'
+                                                || c == '\u000B');
+        boolean looksLikePath = input.indexOf('/') >= 0 || input.indexOf('\\') >= 0
                 || input.matches(".*\\.[\\w]{1,4}$"); // ends with .ext
 
         return !(isSingleLine && !hasWhitespace && looksLikePath); // definitely a path ⇒ not SPARQL

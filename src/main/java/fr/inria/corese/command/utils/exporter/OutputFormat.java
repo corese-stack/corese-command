@@ -16,10 +16,10 @@ public enum OutputFormat {
     TURTLE(List.of("turtle", "text/turtle", "ttl"), "ttl", true, false, false),
 
     // Trig
-    TRIG(List.of("trig", "application/trig", "trig"), "trig", true, false, false),
+    TRIG(List.of("trig", "application/trig"), "trig", true, false, false),
 
     // JsonLd
-    JSONLD(List.of("jsonld", "application/ld+json", "jsonld"), "jsonld", true, false, false),
+    JSONLD(List.of("jsonld", "application/ld+json"), "jsonld", true, false, false),
 
     // Ntriples
     NTRIPLES(List.of("ntriples", "application/n-triples", "nt"), "nt", true, false, false),
@@ -49,6 +49,8 @@ public enum OutputFormat {
     MARKDOWN(List.of("markdown", "text/markdown", "md"), "md", false, true, false);
 
     // ===== Fields =====
+
+    private static final String SUPPORTED_SUFFIX = ". Supported: ";
 
     private final List<String> aliases;
     private final String extension;
@@ -117,7 +119,7 @@ public enum OutputFormat {
                                 new IllegalArgumentException(
                                         "Unknown RDF format: "
                                                 + value
-                                                + ". Supported: "
+                                                + SUPPORTED_SUFFIX
                                                 + rdfAliases()));
     }
 
@@ -136,7 +138,7 @@ public enum OutputFormat {
                                 new IllegalArgumentException(
                                         "Unknown SPARQL mapping format: "
                                                 + value
-                                                + ". Supported: "
+                                                + SUPPORTED_SUFFIX
                                                 + sparqlAliases()));
     }
 
@@ -155,7 +157,7 @@ public enum OutputFormat {
                                 new IllegalArgumentException(
                                         "Unknown canonical RDF format: "
                                                 + value
-                                                + ". Supported: "
+                                                + SUPPORTED_SUFFIX
                                                 + canonicalAliases()));
     }
 
