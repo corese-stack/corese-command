@@ -1,10 +1,11 @@
 <!-- markdownlint-disable MD024 -->
 # Corese Changelog
 
-## Version 4.6.3
+## Version 4.7.0
 
 ### Changed
 
+- **Breaking**: Cleaned up CLI option aliases across commands for consistency (`--result-format` replaced by `--output-format` in `query`; removed redundant `-if`, `-of`, `-sf`, and `-ca` aliases; freed `-i` in `query-endpoint` by keeping only `--ignore-query-validation`).
 - Major code refactoring to improve code quality and maintainability.
 - Introduced custom exception hierarchy for better error handling.
 - Reorganized format handling classes and package structure.
@@ -18,6 +19,8 @@
 - Fixed inconsistent error handling across commands.
 - Improved test reliability and code quality.
 - Properly closed input streams, enforced UTF-8 encoding when loading SPARQL queries, and added connect/read timeouts for remote RDF and SPARQL URLs.
+- Fixed missing dot before file extension when exporting SPARQL query results without an explicit extension.
+- Hardened input overwrite protection to also cover SHACL shapes files and output paths resolved with their format extension.
 
 ## Version 4.6.2 - 2025-08-01
 

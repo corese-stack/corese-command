@@ -73,7 +73,7 @@ corese query -q 'SELECT * WHERE {?s ?p ?o}' -i data.ttl
 
 ```shell
 # Convert RDF from Turtle to RDF/XML
-corese convert -i data.ttl -of rdfxml
+corese convert -i data.ttl -r rdfxml
 ```
 
 ```shell
@@ -83,7 +83,7 @@ corese validate -i data.ttl -s shapes.ttl
 
 ```shell
 # Canonicalize RDF using RDFC 1.0 with SHA-256
-corese canonicalize -i data.ttl -of rdfc-1.0-sha256
+corese canonicalize -i data.ttl -a rdfc-1.0-sha256
 ```
 
 ```shell

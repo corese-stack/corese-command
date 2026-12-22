@@ -136,21 +136,27 @@
     </screenshots>
 
     <releases>
-        <release version="4.6.3" date="2026-12-10">
-            <url type="details">https://github.com/corese-stack/corese-command/releases/tag/v4.6.3</url>
+        <release version="4.7.0" date="2026-12-22">
+            <url type="details">https://github.com/corese-stack/corese-command/releases/tag/v4.7.0</url>
             <description>
                 <ul>
+                    <li>Breaking: cleaned up CLI option aliases across commands (`--result-format` replaced by `--output-format` in `query`; removed `-if`, `-of`, `-sf`, and `-ca`; freed `-i` in `query-endpoint`).</li>
                     <li>Major code refactoring for improved quality and maintainability.</li>
                     <li>Introduced custom exception hierarchy and wrapper classes.</li>
                     <li>Reorganized package structure and standardized error messages.</li>
                     <li>Updated Flatpak runtime to Freedesktop Platform 26.08.</li>
                     <li>Properly closed input streams, enforced UTF-8 encoding, and added timeouts for remote RDF and SPARQL URLs.</li>
+                    <li>Fixed missing dot before file extension when exporting SPARQL query results without an explicit extension.</li>
+                    <li>Hardened input overwrite protection to also cover SHACL shapes files and output paths resolved with their format extension.</li>
                     
+                    <li xml:lang="fr">Rupture : nettoyage des alias d'options CLI entre les commandes (`--result-format` remplacé par `--output-format` dans `query` ; suppression de `-if`, `-of`, `-sf` et `-ca` ; `-i` libéré dans `query-endpoint`).</li>
                     <li xml:lang="fr">Refonte majeure du code pour améliorer la qualité et la maintenabilité.</li>
                     <li xml:lang="fr">Introduction d'une hiérarchie d'exceptions personnalisée et de classes wrapper.</li>
                     <li xml:lang="fr">Réorganisation de la structure des packages et standardisation des messages d'erreur.</li>
                     <li xml:lang="fr">Mise à jour du runtime Flatpak vers Freedesktop Platform 26.08.</li>
                     <li xml:lang="fr">Fermeture propre des flux, encodage UTF-8 explicite et timeouts pour les chargements distants RDF et SPARQL.</li>
+                    <li xml:lang="fr">Correction de l'oubli du point avant l'extension lors de l'export des résultats SPARQL sans extension explicite.</li>
+                    <li xml:lang="fr">Renforcement de la protection contre l'écrasement des fichiers d'entrée (shapes SHACL et chemins résolus avec extension).</li>
                 </ul>
             </description>
         </release>

@@ -34,7 +34,7 @@ In this example, the query is provided directly on the command line with the `-q
 Let's try the same query as before, but this time with the `json` format as output:
 
 ```shell
-corese query -q 'SELECT * WHERE {?s ?p ?o}' -i myData.ttl -of json
+corese query -q 'SELECT * WHERE {?s ?p ?o}' -i myData.ttl -r json
 ```
 
 ```json
@@ -81,7 +81,7 @@ corese query -q 'SELECT * WHERE {?s ?p ?o}' -i myData.ttl -of json
 }
 ```
 
-The result format can be specified with the `-r` or `-of` flag. The following formats are available:
+The result format can be specified with the `-r` or `--output-format` flag. The following formats are available:
 
 - RDF/XML: `rdfxml`, `rdf` or `application/rdf+xml`
 - Turtle: `turtle`, `ttl` or `text/turtle`
@@ -130,12 +130,12 @@ corese query -q 'SELECT * WHERE {?s ?p ?o}' -i 'http://example.org/myData.ttl'
 - **Standard Input:** If no input file is specified with `-i`, the program uses the standard input:
 
 ```shell
-cat myData.ttl | corese query -q 'SELECT * WHERE {?s ?p ?o}' -if turtle
+cat myData.ttl | corese query -q 'SELECT * WHERE {?s ?p ?o}' -f turtle
 ```
 
 > The input file format is automatically detected for file and URL inputs. If
 > the input is provided on the standard input or you want to force the input
-> format, you can use the `-f` or `-if` flag. Possible values are:
+> format, you can use the `-f` or `--input-format` flag. Possible values are:
 >
 > - `rdfxml`, `rdf` or `application/rdf+xml`
 > - `turtle`, `ttl` or `text/turtle`
@@ -202,13 +202,13 @@ corese query -q myQuery.rq -i ./myDirectory/ -R
 If you want to save the result to a file, you can do so with the `-o` flag:
 
 ```shell
-corese query -q 'SELECT * WHERE {?s ?p ?o}' -i myData.ttl -of json -o myResult.json
+corese query -q 'SELECT * WHERE {?s ?p ?o}' -i myData.ttl -r json -o myResult.json
 ```
 
 If no `-o` flag is provided, the result is printed to the standard output.
 
 ```shell
-corese query -q 'SELECT * WHERE {?s ?p ?o}' -i myData.ttl -of json | jq […] 
+corese query -q 'SELECT * WHERE {?s ?p ?o}' -i myData.ttl -r json | jq […]
 ```
 
 ## 3. The `convert` Command
@@ -218,10 +218,10 @@ The `convert` command allows you to convert an RDF file from one serialization f
 ### 3.1. Basic Usage
 
 ```shell
-corese convert -i myFile.ttl -of jsonld
+corese convert -i myFile.ttl -r jsonld
 ```
 
-This example converts `myFile.ttl` from `turtle` to `jsonld`. The `-i` flag specifies the input file, and the `-of` flag specifies the output format.
+This example converts `myFile.ttl` from `turtle` to `jsonld`. The `-i` flag specifies the input file, and the `-r` or `--output-format` flag specifies the output format.
 
 ### 3.2. Different Types of Input
 
@@ -230,7 +230,7 @@ The input can be provided in different ways:
 - **File Input:** The input file can be specified with the `-i` flag:
 
 ```shell
-corese convert -i myData.ttl -of jsonld
+corese convert -i myData.ttl -r jsonld
 ```
 
 - **URL Input:** URLs can be specified with the `-i` flag:
@@ -242,12 +242,12 @@ corese convert -i 'http://example.org/myData.ttl'
 - **Standard Input:** If no input file is specified with `-i`, the program uses the standard input:
 
 ```shell
-cat myData.ttl | corese convert -of turtle -if turtle
+cat myData.ttl | corese convert -r turtle -f turtle
 ```
 
 > The input file format is automatically detected for file and URL inputs. If
 > the input is provided on the standard input or you want to force the input
-> format, you can use the `-f` or `-if` flag. Possible values are:
+> format, you can use the `-f` or `--input-format` flag. Possible values are:
 >
 > - `rdfxml`, `rdf` or `application/rdf+xml`
 > - `turtle`, `ttl` or `text/turtle`
@@ -264,16 +264,16 @@ The output can be provided in different ways:
 - **File Output:** The output file can be specified with the `-o` flag:
 
 ```shell
-corese convert -i myData.ttl -of jsonld -o myData.jsonld
+corese convert -i myData.ttl -r jsonld -o myData.jsonld
 ```
 
 - **Standard Output:** If no output file is specified with `-o`, the program uses the standard output:
 
 ```shell
-corese convert -i myData.ttl -of jsonld | jq […]
+corese convert -i myData.ttl -r jsonld | jq […]
 ```
 
-> The output file format can be specified with the `-of` flag. Possible values are:
+> The output file format can be specified with the `-r` or `--output-format` flag. Possible values are:
 >
 > - RDF/XML: `rdfxml`, `rdf` or `application/rdf+xml`
 > - Turtle: `turtle`, `ttl` or `text/turtle`
@@ -301,29 +301,29 @@ The `convert` command supports the following formats for input and output:
 - **Multiple Input:** It's possible to provide multiple input files by repeating the `-i` flag:
 
 ```shell
-corese convert -i myData1.ttl -i myData2.ttl -of jsonld
+corese convert -i myData1.ttl -i myData2.ttl -r jsonld
 ```
 
 - **Shell Globbing:** It's also possible to use shell globbing to provide multiple input files:
 
 ```shell
-corese convert -i rdf/*.ttl -of jsonld
+corese convert -i rdf/*.ttl -r jsonld
 ```
 
 ```shell
-corese convert -i myData?.ttl -of jsonld
+corese convert -i myData?.ttl -r jsonld
 ```
 
 - **Directory Input:** If you want to use a whole directory as input, you can do so.
 
 ```shell
-corese convert -i ./myDirectory/ -of jsonld
+corese convert -i ./myDirectory/ -r jsonld
 ```
 
 - **Directory Input Recursive:** You can use the `-R` flag to include subdirectories recursively:
 
 ```shell
-corese convert -i ./myDirectory/ -of jsonld -R
+corese convert -i ./myDirectory/ -r jsonld -R
 ```
 
 > The command integrates all specified input files into a single dataset for processing. During conversion, these files are collectively transformed into the designated output format, effectively merging all data into one coherent file.
@@ -359,12 +359,12 @@ corese validate -i 'http://example.org/myData.ttl' -s 'http://example.org/myShap
 - **Standard Input:** If no input file is specified with `-i`, the program uses the standard input:
 
 ```shell
-cat myData.ttl | corese shacl -s myShapes.ttl -if turtle
+cat myData.ttl | corese validate -s myShapes.ttl -f turtle
 ```
 
 > The input file format is automatically detected for file and URL inputs. If
 > the input is provided on the standard input or you want to force the input
-> format, you can use the `-f` or `-if` flag for the data and the `-a` or `-sf` flag for the shapes. Possible values are:
+> format, you can use the `-f` or `--input-format` flag for the data and the `-a` or `--shapes-format` flag for the shapes. Possible values are:
 >
 > - `rdfxml`, `rdf` or `application/rdf+xml`
 > - `turtle`, `ttl` or `text/turtle`
@@ -390,7 +390,7 @@ corese validate -i myData.ttl -s myShapes.ttl -o myResult.ttl
 corese validate -i myData.ttl -s myShapes.ttl | other-command
 ```
 
-> The output file format can be specified with the `-r` or `-of` flag. Possible values are:
+> The output file format can be specified with the `-r` or `--output-format` flag. Possible values are:
 >
 > - RDF/XML: `rdfxml`, `rdf` or `application/rdf+xml`
 > - Turtle: `turtle`, `ttl` or `text/turtle`
@@ -448,17 +448,17 @@ This example executes a query on the SPARQL endpoint `http://example.org/sparql`
 Let's try the same query as before, but this time with the `json` format as output:
 
 ```shell
-corese query-endpoint -q 'SELECT * WHERE {?s ?p ?o}' -e "http://example.org/sparql" -a "application/sparql-results+json"
+corese query-endpoint -q 'SELECT * WHERE {?s ?p ?o}' -e "http://example.org/sparql" -r "application/sparql-results+json"
 ```
 
-The format of the result can be specified by using one of the following flags: `-a`, `-of`, or `--accept`. The available formats are determined by the SPARQL endpoint. Here are some common formats:
+The format of the result can be specified by using one of the following flags: `-r` or `--accept`. The available formats are determined by the SPARQL endpoint. Here are some common formats:
 
 - XML: `application/sparql-results+xml`
 - JSON: `application/sparql-results+json`
 - CSV: `text/csv`
 - TSV: `text/tab-separated-values`
 
-> If no `-a`, `-of`, or `--accept` flag is provided, the program uses 'text/csv' as the default format.
+> If no `-r` or `--accept` flag is provided, the program uses 'text/csv' as the default format.
 
 ### 5.3. Different Types of Queries
 
@@ -501,7 +501,7 @@ corese query-endpoint -q 'SELECT * WHERE {?s ?p ?o}' -e "http://example.org/spar
 - **Standard Output:** If no output file is specified with `-o`, the program uses the standard output:
 
 ```shell
-corese query-endpoint -q 'SELECT * WHERE {?s ?p ?o}' -e "http://example.org/sparql" -a "application/sparql-results+json" | jq […]
+corese query-endpoint -q 'SELECT * WHERE {?s ?p ?o}' -e "http://example.org/sparql" -r "application/sparql-results+json" | jq […]
 ```
 
 ### 5.5. Different Types of Methods
@@ -538,7 +538,7 @@ corese query-endpoint -q 'SELECT * WHERE {?s ?p ?o}' -e "http://example.org/spar
 
 ### 5.7. Additional Request Configurations
 
-The following options provide additional configurations for the HTTP request sent to the SPARQL endpoint. These configurations include setting custom headers, controlling redirections, and toggling query validation.
+The following options provide additional configurations for the HTTP request sent to the SPARQL endpoint. These configurations include setting custom headers and toggling query validation.
 
 #### 5.7.1. Custom HTTP Headers
 
@@ -550,17 +550,9 @@ corese query-endpoint -q 'SELECT * WHERE {?s ?p ?o}' -e "http://example.org/spar
 
 > When the `--accept` option is used alongside the `--header "Accept: …"` option, the request sent to the server will contain a list of MIME types in the `Accept` header. The MIME type specified by the `--accept` option will be placed first in this list, followed by the MIME types specified with the `--header "Accept: …"` option.
 
-#### 5.7.2. Redirection Limit
+#### 5.7.2. Query Validation
 
-The maximum number of HTTP redirections to follow can be specified using the `-r` or `--max-redirection` option. The default value is 5.
-
-```shell
-corese query-endpoint -q 'SELECT * WHERE {?s ?p ?o}' -e "http://example.org/sparql" --max-redirection 10
-```
-
-#### 5.7.3. Query Validation
-
-By default, the query is validated before being sent to the SPARQL endpoint. This can be disabled using the `-i` or `--ignore-query-validation` option.
+By default, the query is validated before being sent to the SPARQL endpoint. This can be disabled using the `--ignore-query-validation` option.
 
 ```shell
 corese query-endpoint -q 'SELECT * WHERE {?s ?p ?o}' -e "http://example.org/sparql" --ignore-query-validation
@@ -577,10 +569,10 @@ The `canonicalize` command allows you to apply a specific canonicalization algor
 Use the following syntax to canonicalize an RDF file using the SHA-256 algorithm under the RDFC 1.0 specification:
 
 ```shell
-corese canonicalize -i myData.ttl -r rdfc-1.0-sha256
+corese canonicalize -i myData.ttl -a rdfc-1.0-sha256
 ```
 
-This example canonicalizes `myData.ttl` to the `rdfc-1.0-sha256` (See [RDFC1.0](https://www.w3.org/TR/rdf-canon/)) canonical algorithm. The `-i` flag specifies the input file, and the `-r` or `-of` flag specifies the canonical algorithm.
+This example canonicalizes `myData.ttl` to the `rdfc-1.0-sha256` (See [RDFC1.0](https://www.w3.org/TR/rdf-canon/)) canonical algorithm. The `-i` flag specifies the input file, and the `-a` or `--canonical-algo` flag specifies the canonical algorithm.
 
 ### 6.2. Different Types of Input
 
@@ -589,24 +581,24 @@ The input can be provided in different ways:
 - **File Input:** The input file can be specified with the `-i` flag:
 
 ```shell
-corese canonicalize -i myData.ttl -of rdfc-1.0-sha256
+corese canonicalize -i myData.ttl -a rdfc-1.0-sha256
 ```
 
 - **URL Input:** URLs can be specified with the `-i` flag:
 
 ```shell
-corese canonicalize -i 'http://example.org/myData.ttl' -of rdfc-1.0-sha256
+corese canonicalize -i 'http://example.org/myData.ttl' -a rdfc-1.0-sha256
 ```
 
 - **Standard Input:** If no input file is specified with `-i`, the program uses the standard input:
 
 ```shell
-cat myData.ttl | corese canonicalize -of rdfc-1.0-sha256 -if turtle
+cat myData.ttl | corese canonicalize -a rdfc-1.0-sha256 -f turtle
 ```
 
 > The input file format is automatically detected for file and URL inputs. If
 > the input is provided on the standard input or you want to force the input
-> format, you can use the `-f` or `-if` flag. Possible values are:
+> format, you can use the `-f` or `--input-format` flag. Possible values are:
 >
 > - `rdfxml`, `rdf` or `application/rdf+xml`
 > - `turtle`, `ttl` or `text/turtle`
@@ -623,13 +615,13 @@ The output can be provided in different ways:
 - **File Output:** The output file can be specified with the `-o` flag:
 
 ```shell
-corese canonicalize -i myData.ttl -of rdfc-1.0-sha256 -o myResult.ttl
+corese canonicalize -i myData.ttl -a rdfc-1.0-sha256 -o myResult.ttl
 ```
 
 - **Standard Output:** If no output file is specified with `-o`, the program uses the standard output:
 
 ```shell
-corese canonicalize -i myData.ttl -of rdfc-1.0-sha256 | other-command
+corese canonicalize -i myData.ttl -a rdfc-1.0-sha256 | other-command
 ```
 
 ### 6.4. Canonicalization Algorithms
@@ -639,7 +631,7 @@ The following canonicalization algorithms are available:
 - [RDFC 1.0](https://www.w3.org/TR/rdf-canon/) with SHA-256.
 - [RDFC 1.0](https://www.w3.org/TR/rdf-canon/) with SHA-384.
 
-> The canonicalization algorithm can be specified with the `-r` or `-of` flag. Possible values are:
+> The canonicalization algorithm can be specified with the `-a` or `--canonical-algo` flag. Possible values are:
 >
 > - `rdfc-1.0` or `rdfc-1.0-sha256` for [RDFC 1.0](https://www.w3.org/TR/rdf-canon/) with SHA-256
 > - `rdfc-1.0-sha384` for [RDFC 1.0](https://www.w3.org/TR/rdf-canon/) with SHA-384
@@ -649,29 +641,29 @@ The following canonicalization algorithms are available:
 - **Multiple Input:** It's possible to provide multiple input files by repeating the `-i` flag:
 
 ```shell
-corese canonicalize -i myData1.ttl -i myData2.ttl -of rdfc-1.0-sha256
+corese canonicalize -i myData1.ttl -i myData2.ttl -a rdfc-1.0-sha256
 ```
 
 - **Shell Globbing:** It's also possible to use shell globbing to provide multiple input files:
 
 ```shell
-corese canonicalize -i rdf/*.ttl -of rdfc-1.0-sha256
+corese canonicalize -i rdf/*.ttl -a rdfc-1.0-sha256
 ```
 
 ```shell
-corese canonicalize -i myData?.ttl -of rdfc-1.0-sha256
+corese canonicalize -i myData?.ttl -a rdfc-1.0-sha256
 ```
 
 - **Directory Input:** If you want to use a whole directory as input, you can do so.
 
 ```shell
-corese canonicalize -i ./myDirectory/ -of rdfc-1.0-sha256
+corese canonicalize -i ./myDirectory/ -a rdfc-1.0-sha256
 ```
 
 - **Directory Input Recursive:** You can use the `-R` flag to include subdirectories recursively:
 
 ```shell
-corese canonicalize -i ./myDirectory/ -of rdfc-1.0-sha256 -R
+corese canonicalize -i ./myDirectory/ -a rdfc-1.0-sha256 -R
 ```
 
 > All input files are loaded into the same dataset. Canonicalization algorithms are applied to the entire dataset.
@@ -789,14 +781,14 @@ corese-dev query-endpoint -q example-file/query/spo.rq -e "https://dbpedia.org/s
 
 ### 7.5. Controlling OWL Auto Import
 
-By default, Corese-Command does not import vocabularies referenced in `owl:imports` statements. However, this behavior can be enabled using `-w` or `-owl-import` flag.
+By default, Corese-Command does not import vocabularies referenced in `owl:imports` statements. However, this behavior can be enabled using `-w` or `--owl-import` flag.
 
 ```shell
 corese query -q 'SELECT * WHERE {?s ?p ?o}' -i myData.ttl -w
 ```
 
 ```shell
-corese convert -i myData.ttl -of jsonld -w
+corese convert -i myData.ttl -r jsonld -w
 ```
   
 ```shell
