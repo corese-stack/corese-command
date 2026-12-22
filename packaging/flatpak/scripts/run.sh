@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 # Welcome script for Corese-Command
 
@@ -30,10 +30,11 @@ if [ "$#" -eq 0 ]; then
     echo -e "\033[1;34mStep 3:\033[0m To use Corese-Command, simply type 'corese' followed by any options. For example:"
     echo -e "\033[1;33mcorese -h\033[0m\n"
 
-    echo -e "Press any key to close this terminal window."
-  
-    # Wait for user action before closing
-    read -n 1 -s
+    # Wait for user action before closing (interactive terminal only)
+    if [ -t 0 ]; then
+        echo -e "Press any key to close this terminal window."
+        read -n 1 -s
+    fi
 else
     # Execute the JAR file with the provided arguments
     exec /app/jre/bin/java -jar /app/bin/corese-command-standalone.jar "$@"

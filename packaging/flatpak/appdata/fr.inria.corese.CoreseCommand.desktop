@@ -1,14 +1,16 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Corese-Command
+Name=Corese Command
 GenericName=Command Line Semantic Web Platform
-Comment=Unlock the power of the Semantic Web from your command line.
+GenericName[fr]=Plateforme Web Sémantique en ligne de commande
+Comment=Convert, query, validate, and canonicalize RDF data from the command line.
+Comment[fr]=Convertir, interroger, valider et canonicaliser des données RDF en ligne de commande.
 Categories=Science;ComputerScience;
 Icon=fr.inria.corese.CoreseCommand
 Exec=/app/bin/run.sh
 Terminal=true
 StartupNotify=false
 Keywords=semantic web;RDF;SPARQL;OWL;SHACL;LDScript;STTL;SPARQL Rule;SPARQL*;RDF*;SPARQL Query;SPARQL Update;SPARQL Graph;SPARQL Template;
-X-GNOME-FullName=Corese-Command
+X-GNOME-FullName=Corese Command
 DBusActivatable=false

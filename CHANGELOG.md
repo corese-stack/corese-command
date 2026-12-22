@@ -23,6 +23,7 @@
 - Hardened input overwrite protection to also cover SHACL shapes files and output paths resolved with their format extension (including implicit formats in `query`).
 - Fixed `NullPointerException` when reading RDF data from standard input (`stdin`).
 - Improved `--help` output with readable parameter labels, runnable examples, clearer default values, and better parameter error messages.
+- Improved `--verbose` output with execution timings in `query` and `validate`, uniform export confirmations, and redaction of sensitive HTTP headers (`Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie`).
 
 ## Version 4.6.2 - 2025-08-01
 

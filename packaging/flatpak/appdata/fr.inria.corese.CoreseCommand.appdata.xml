@@ -24,10 +24,10 @@
     <description>
         <p>Corese Command is a powerful command-line utility designed for working with RDF data and SPARQL queries. It provides an extensive set of tools for managing and analyzing semantic web datasets with ease.</p>
         <p>This application enables seamless conversion between RDF serialization formats, robust SPARQL querying capabilities, and the ability to validate RDF datasets using SHACL shapes. It also supports remote SPARQL querying over the web and canonicalization of RDF data to ensure consistency.</p>
-        <p>Whether you`re building knowledge graphs, integrating data, or exploring semantic web applications, Corese Command streamlines complex operations into a straightforward and efficient workflow.</p>
+        <p>Whether you're building knowledge graphs, integrating data, or exploring semantic web applications, Corese Command streamlines complex operations into a straightforward and efficient workflow.</p>
 
         <p xml:lang="fr">Corese Command est un outil en ligne de commande puissant conçu pour travailler avec les données RDF et les requêtes SPARQL. Il offre un ensemble complet de fonctionnalités pour gérer et analyser des ensembles de données du web sémantique de manière efficace.</p>
-        <p xml:lang="fr">Cette application permet une conversion fluide entre les formats de sérialisation RDF, des capacités avancées de requêtage SPARQL, ainsi que la validation de données RDF à l`aide des formes SHACL. Elle prend également en charge les requêtes SPARQL distantes sur le web et la canonicalisation des données RDF pour garantir leur cohérence.</p>
+        <p xml:lang="fr">Cette application permet une conversion fluide entre les formats de sérialisation RDF, des capacités avancées de requêtage SPARQL, ainsi que la validation de données RDF à l'aide des formes SHACL. Elle prend également en charge les requêtes SPARQL distantes sur le web et la canonicalisation des données RDF pour garantir leur cohérence.</p>
         <p xml:lang="fr">Que vous construisiez des graphes de connaissances, intégriez des données ou exploriez des applications du web sémantique, Corese Command simplifie des opérations complexes pour offrir un flux de travail clair et efficace.</p>
     </description>
 
@@ -140,7 +140,7 @@
             <url type="details">https://github.com/corese-stack/corese-command/releases/tag/v4.7.0</url>
             <description>
                 <ul>
-                    <li>Breaking: cleaned up CLI option aliases across commands (`--result-format` replaced by `--output-format` in `query`; removed `-if`, `-of`, `-sf`, and `-ca`; replaced `-a` with `-r` in `query-endpoint`; replaced `-r` with `-a` in `canonicalize`; freed `-i` in `query-endpoint`).</li>
+                    <li>Breaking: cleaned up CLI option aliases across commands (--result-format replaced by --output-format in query; removed -if, -of, -sf, and -ca; replaced -a with -r in query-endpoint; replaced -r with -a in canonicalize; freed -i in query-endpoint).</li>
                     <li>Major code refactoring for improved quality and maintainability.</li>
                     <li>Introduced custom exception hierarchy and wrapper classes.</li>
                     <li>Reorganized package structure and standardized error messages.</li>
@@ -150,8 +150,9 @@
                     <li>Hardened input overwrite protection to also cover SHACL shapes files and output paths resolved with their format extension.</li>
                     <li>Fixed NullPointerException when reading RDF data from standard input (stdin).</li>
                     <li>Improved --help output with readable parameter labels, runnable examples, and clearer parameter error messages.</li>
+                    <li>Improved --verbose output with execution timings, uniform export confirmations, and redaction of sensitive HTTP headers.</li>
                     
-                    <li xml:lang="fr">Rupture : nettoyage des alias d'options CLI entre les commandes (`--result-format` remplacé par `--output-format` dans `query` ; suppression de `-if`, `-of`, `-sf` et `-ca` ; `-a` remplacé par `-r` dans `query-endpoint` ; `-r` remplacé par `-a` dans `canonicalize` ; `-i` libéré dans `query-endpoint`).</li>
+                    <li xml:lang="fr">Rupture : nettoyage des alias d'options CLI entre les commandes (--result-format remplacé par --output-format dans query ; suppression de -if, -of, -sf et -ca ; -a remplacé par -r dans query-endpoint ; -r remplacé par -a dans canonicalize ; -i libéré dans query-endpoint).</li>
                     <li xml:lang="fr">Refonte majeure du code pour améliorer la qualité et la maintenabilité.</li>
                     <li xml:lang="fr">Introduction d'une hiérarchie d'exceptions personnalisée et de classes wrapper.</li>
                     <li xml:lang="fr">Réorganisation de la structure des packages et standardisation des messages d'erreur.</li>
@@ -160,7 +161,8 @@
                     <li xml:lang="fr">Correction de l'oubli du point avant l'extension lors de l'export des résultats SPARQL sans extension explicite.</li>
                     <li xml:lang="fr">Renforcement de la protection contre l'écrasement des fichiers d'entrée (shapes SHACL et chemins résolus avec extension).</li>
                     <li xml:lang="fr">Correction d'une NullPointerException lors de la lecture de données RDF depuis l'entrée standard (stdin).</li>
-                    <li xml:lang="fr">Amélioration de l'aide `--help` (libellés de paramètres lisibles, exemples exécutables et messages d'erreur plus clairs).</li>
+                    <li xml:lang="fr">Amélioration de l'aide --help (libellés de paramètres lisibles, exemples exécutables et messages d'erreur plus clairs).</li>
+                    <li xml:lang="fr">Amélioration du mode --verbose (durées d'exécution, confirmations d'export uniformisées et masquage des en-têtes HTTP sensibles).</li>
                 </ul>
             </description>
         </release>
