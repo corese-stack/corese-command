@@ -61,7 +61,7 @@ public class SparqlResultExporter extends AbstractExporter {
             return format;
         }
 
-        if (mappingType.isUpdate() || mappingType.isConstruct()) {
+        if (mappingType.isUpdate() || mappingType.isConstruct() || mappingType.isDescribe()) {
             return DEFAULT_GRAPH_OUTPUT;
         }
         return DEFAULT_MAPPING_OUTPUT;
@@ -75,9 +75,9 @@ public class SparqlResultExporter extends AbstractExporter {
      * @throws IllegalArgumentException if the format is incompatible.
      */
     private void validateFormatCompatibility(OutputFormat format, CoreseSparqlResult mappingType) {
-        boolean isGraphQuery = mappingType.isUpdate() || mappingType.isConstruct();
-        boolean isMappingQuery =
-                mappingType.isSelect() || mappingType.isAsk() || mappingType.isDescribe();
+        boolean isGraphQuery =
+                mappingType.isUpdate() || mappingType.isConstruct() || mappingType.isDescribe();
+        boolean isMappingQuery = mappingType.isSelect() || mappingType.isAsk();
 
         if (isGraphQuery && format.isMappingFormat()) {
             throw new IllegalArgumentException(
@@ -103,9 +103,9 @@ public class SparqlResultExporter extends AbstractExporter {
      */
     private void prepareOutputPath(OutputFormat format) {
         if (!this.outputIsDefined) {
-            this.output = Path.of(DEFAULT_OUTPUT + format.getExtension());
+            this.output = Path.of(DEFAULT_OUTPUT + "." + format.getExtension());
         } else if (this.needToAppendExtension) {
-            this.output = Path.of(this.output + format.getExtension());
+            this.output = Path.of(this.output + "." + format.getExtension());
         }
     }
 

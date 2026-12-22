@@ -294,15 +294,15 @@ class ValidateTest {
                 cmd.execute(
                         "-i",
                         inputRdf,
-                        "-if",
+                        "-f",
                         "rdfxml",
                         "-s",
                         inputShacl,
-                        "-sf",
+                        "-a",
                         "rdfxml",
                         "-o",
                         result,
-                        "-of",
+                        "-r",
                         "rdfxml");
 
         assertEquals(0, exitCode);
@@ -325,15 +325,15 @@ class ValidateTest {
                 cmd.execute(
                         "-i",
                         inputRdf,
-                        "-if",
+                        "-f",
                         "jsonld",
                         "-s",
                         inputShacl,
-                        "-sf",
+                        "-a",
                         "jsonld",
                         "-o",
                         result,
-                        "-of",
+                        "-r",
                         "jsonld");
 
         assertEquals(0, exitCode);
@@ -359,5 +359,76 @@ class ValidateTest {
         assertEquals("", this.err.toString());
         assertTrue(this.compareFiles(expected, result, RdfInputFormat.TURTLE));
         assertNotEquals("", result);
+    }
+
+    @Test
+    void testRefusesOverwritingShaclShapesWithoutExtension() throws IOException {
+        Path tempDir = java.nio.file.Files.createTempDirectory("corese-validate-test");
+        Path dataFile = tempDir.resolve("data.ttl");
+        Path shapesFile = tempDir.resolve("shapes.ttl");
+        String originalShapes =
+                "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+                        + "@prefix ex: <http://example.org/> .\n"
+                        + "ex:S a sh:NodeShape ; sh:targetClass ex:C .\n";
+        java.nio.file.Files.writeString(dataFile, "");
+        java.nio.file.Files.writeString(shapesFile, originalShapes);
+        Path outputWithoutExt = tempDir.resolve("shapes");
+
+        try {
+            int exitCode =
+                    cmd.execute(
+                            "-i",
+                            dataFile.toString(),
+                            "-s",
+                            shapesFile.toString(),
+                            "-o",
+                            outputWithoutExt.toString(),
+                            "-r",
+                            "turtle");
+
+            assertNotEquals(0, exitCode);
+            assertTrue(this.err.toString().contains("Input path cannot be same as output path"));
+            assertEquals(originalShapes, java.nio.file.Files.readString(shapesFile));
+        } finally {
+            java.nio.file.Files.deleteIfExists(dataFile);
+            java.nio.file.Files.deleteIfExists(shapesFile);
+            java.nio.file.Files.deleteIfExists(tempDir);
+        }
+    }
+
+    @Test
+    void testRefusesOverwritingInputDataWithoutExtension() throws IOException {
+        Path tempDir = java.nio.file.Files.createTempDirectory("corese-validate-test");
+        Path dataFile = tempDir.resolve("data.ttl");
+        Path shapesFile = tempDir.resolve("shapes.ttl");
+        String originalData = "@prefix ex: <http://example.org/> .\nex:a ex:b ex:c .\n";
+        String validShapes =
+                "@prefix sh: <http://www.w3.org/ns/shacl#> .\n"
+                        + "@prefix ex: <http://example.org/> .\n"
+                        + "ex:S a sh:NodeShape ; sh:targetClass ex:C .\n";
+        java.nio.file.Files.writeString(dataFile, originalData);
+        java.nio.file.Files.writeString(shapesFile, validShapes);
+        Path outputWithoutExt = tempDir.resolve("data");
+
+        try {
+            int exitCode =
+                    cmd.execute(
+                            "-i",
+                            dataFile.toString(),
+                            "-s",
+                            shapesFile.toString(),
+                            "-o",
+                            outputWithoutExt.toString(),
+                            "-r",
+                            "turtle");
+
+            assertNotEquals(0, exitCode);
+            assertTrue(this.err.toString().contains("Input path cannot be same as output path"));
+            assertEquals(originalData, java.nio.file.Files.readString(dataFile));
+        } finally {
+            java.nio.file.Files.deleteIfExists(dataFile);
+            java.nio.file.Files.deleteIfExists(shapesFile);
+            java.nio.file.Files.deleteIfExists(tempDir);
+        }
     }
 }

@@ -2,6 +2,8 @@ package fr.inria.corese.command.programs;
 
 import fr.inria.corese.command.utils.ConvertString;
 import fr.inria.corese.command.utils.InputTypeDetector;
+import fr.inria.corese.command.utils.exporter.AbstractExporter;
+import fr.inria.corese.command.utils.exporter.OutputFormat;
 
 import picocli.CommandLine.Option;
 
@@ -29,34 +31,50 @@ public abstract class AbstractInputCommand extends AbstractCommand {
         super.call();
 
         // Check input values
-        this.checkInputValues();
+        this.checkOutputDoesNotOverwrite(this.inputsRdfData);
 
         return 0;
     }
 
     /**
-     * Check if input values are valid.
+     * Check that the output path does not match any of the given input file paths.
      *
-     * <p>input path cannot be same as output path.
-     *
-     * @throws IllegalArgumentException if input path is same as output path.
+     * @param inputs Input paths or URLs to protect against overwriting.
+     * @throws IllegalArgumentException if an input path matches the output path.
      */
-    private void checkInputValues() throws IllegalArgumentException {
-        if (this.inputsRdfData != null && this.output != null) {
-            for (String input : this.inputsRdfData) {
+    protected void checkOutputDoesNotOverwrite(String[] inputs) {
+        this.checkOutputDoesNotOverwrite(inputs, null);
+    }
 
-                InputTypeDetector.InputType type = InputTypeDetector.detect(input);
+    /**
+     * Check that the resolved output path (with format extension appended if missing) does not
+     * match any of the given input file paths.
+     *
+     * @param inputs Input paths or URLs to protect against overwriting.
+     * @param outputFormat Output format whose extension may be appended to the output path.
+     * @throws IllegalArgumentException if an input path matches the resolved output path.
+     */
+    protected void checkOutputDoesNotOverwrite(String[] inputs, OutputFormat outputFormat) {
+        if (inputs == null || this.output == null) {
+            return;
+        }
 
-                // Skip non-file inputs
-                if (type != InputTypeDetector.InputType.FILE_PATH) {
-                    continue;
-                }
+        Path resolvedOutput = this.output;
+        if (outputFormat != null && !AbstractExporter.hasExtension(resolvedOutput)) {
+            resolvedOutput = Path.of(resolvedOutput.toString() + "." + outputFormat.getExtension());
+        }
+        Path normalizedOutput = resolvedOutput.toAbsolutePath().normalize();
 
-                Path inputPath = ConvertString.toPathOrThrow(input);
-                if (inputPath.normalize().equals(this.output.normalize())) {
-                    throw new IllegalArgumentException(
-                            "Input path cannot be same as output path: " + input);
-                }
+        for (String input : inputs) {
+            InputTypeDetector.InputType type = InputTypeDetector.detect(input);
+            if (type != InputTypeDetector.InputType.FILE_PATH) {
+                continue;
+            }
+
+            Path normalizedInput = ConvertString.toPathOrThrow(input).toAbsolutePath().normalize();
+            if (normalizedInput.equals(normalizedOutput)) {
+                throw new IllegalArgumentException(
+                        "Input path cannot be same as output path: " + input);
             }
         }
     }

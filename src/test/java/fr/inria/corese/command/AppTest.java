@@ -59,4 +59,20 @@ class AppTest {
         assertTrue(out.toString().isEmpty());
         assertFalse(err.toString().isEmpty());
     }
+
+    @Test
+    void testNoArgsHidesGenerateCompletion() {
+        StringWriter out = new StringWriter();
+        StringWriter err = new StringWriter();
+        CommandLine cmd = App.createCommandLine();
+        cmd.setOut(new PrintWriter(out));
+        cmd.setErr(new PrintWriter(err));
+
+        int exitCode = cmd.execute();
+
+        assertEquals(0, exitCode);
+        assertTrue(out.toString().contains("Usage: Corese"));
+        assertFalse(out.toString().contains("generate-completion"));
+        assertTrue(err.toString().isEmpty());
+    }
 }

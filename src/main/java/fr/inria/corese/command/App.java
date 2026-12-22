@@ -12,6 +12,8 @@ import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Help.Ansi.Style;
 import picocli.CommandLine.Help.ColorScheme;
+import picocli.CommandLine.Model.CommandSpec;
+import picocli.CommandLine.Spec;
 
 @Command(
         name = "Corese",
@@ -26,6 +28,8 @@ import picocli.CommandLine.Help.ColorScheme;
             GenerateCompletion.class
         })
 public final class App implements Runnable {
+
+    @Spec private CommandSpec spec;
 
     public static void main(String[] args) {
         int exitCode = createCommandLine().execute(args);
@@ -47,6 +51,16 @@ public final class App implements Runnable {
                         .build();
 
         CommandLine commandLine = new CommandLine(new App()).setColorScheme(colorScheme);
+        commandLine.setExecutionExceptionHandler(
+                (ex, cmd, parseResult) -> {
+                    String message =
+                            ex.getMessage() != null
+                                    ? ex.getMessage()
+                                    : ex.getClass().getSimpleName();
+                    String formatted = message.startsWith("Error:") ? message : "Error: " + message;
+                    cmd.getErr().println(cmd.getColorScheme().errorText(formatted));
+                    return 1;
+                });
 
         // Hide the generate-completion command
         CommandLine gen = commandLine.getSubcommands().get("generate-completion");
@@ -58,9 +72,9 @@ public final class App implements Runnable {
     }
 
     @Override
-    @SuppressWarnings("java:S106") // Standard output is appropriate for CLI usage display
     public void run() {
         // Print usage
-        CommandLine.usage(new App(), System.out);
+        CommandLine commandLine = spec.commandLine();
+        commandLine.usage(commandLine.getOut());
     }
 }

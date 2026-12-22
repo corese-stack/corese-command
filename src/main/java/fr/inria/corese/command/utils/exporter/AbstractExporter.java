@@ -162,8 +162,12 @@ public abstract class AbstractExporter {
      * @param path Path to check.
      * @return True if the path has an extension, false otherwise.
      */
-    private boolean hasExtension(Path path) {
-        String fileName = path.getFileName().toString();
+    public static boolean hasExtension(Path path) {
+        Path fileNamePath = path.getFileName();
+        if (fileNamePath == null) {
+            return false;
+        }
+        String fileName = fileNamePath.toString();
         int dotIndex = fileName.lastIndexOf('.');
         return dotIndex > 0 && dotIndex < fileName.length() - 1;
     }

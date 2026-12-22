@@ -149,7 +149,7 @@ public class SparqlQueryLoader {
     private String loadFromInputStream(InputStream inputStream) {
         try {
             return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
-        } catch (Exception e) {
+        } catch (IOException e) {
             throw new IllegalArgumentException("Failed to read SPARQL query from input stream", e);
         }
     }
