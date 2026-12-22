@@ -38,4 +38,4 @@ iwr -useb https://raw.githubusercontent.com/corese-stack/corese-command/main/pac
   </a>
 </div>
 
-> You can update, uninstall, or install a specific Corese-GUI version (e.g. `--install 4.6.0`) by rerunning the same script — use `--help` to see all available options.
+> You can update, uninstall, or install a specific Corese-Command version (e.g. `--install v4.7.0`) by rerunning the same script — use `--help` to see all available options.

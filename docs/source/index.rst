@@ -18,7 +18,7 @@
 Corese is a software platform that implements and extends the standards of the Semantic Web. It enables users to create, manipulate, parse, serialize, query, reason about, and validate RDF data.
 
 Corese-Command is a command-line interface (CLI) for the Corese Semantic Web platform. It provides an easy way to interact with Corese features directly from the terminal.
-It enables users to convert RDF formats, execute SPARQL queries, interogate SPARQL endpoints, validate RDF datasets using SHACL and canonicalize RDF files.
+It enables users to convert RDF formats, execute SPARQL queries, interrogate SPARQL endpoints, validate RDF datasets using SHACL and canonicalize RDF files.
 
 
 .. grid:: 2

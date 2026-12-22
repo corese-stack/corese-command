@@ -236,7 +236,7 @@ corese convert -i myData.ttl -r jsonld
 - **URL Input:** URLs can be specified with the `-i` flag:
 
 ```shell
-corese convert -i 'http://example.org/myData.ttl'
+corese convert -i 'http://example.org/myData.ttl' -r jsonld
 ```
 
 - **Standard Input:** If no input file is specified with `-i`, the program uses the standard input:
@@ -718,7 +718,7 @@ Example of the `query-endpoint` command with the verbose `-v` flag:
 ```shell
 > corese query-endpoint -q example-file/query/spo.rq -e "https://dbpedia.org/sparql" -v
 Loaded default config
-Loaded SPAQRL query file: example-file/query/spo.rq
+Loaded SPARQL query file: example-file/query/spo.rq
 ╔════════════════════════════════╗
 ║        REQUEST DETAILS         ║
 ╚════════════════════════════════╝
@@ -738,7 +738,7 @@ Loaded SPAQRL query file: example-file/query/spo.rq
 
 ► HEADERS
   Accept: text/csv
-  User-Agent: Corese-Command/4.6.0
+  User-Agent: Corese-Command/4.7.0
 
 ──────────────────────────────────
 ╔════════════════════════════════╗
@@ -776,7 +776,7 @@ Loaded SPAQRL query file: example-file/query/spo.rq
 Verbose logs are printed to the standard error output. You can redirect them to a file using the `2>` operator:
 
 ```shell
-corese-dev query-endpoint -q example-file/query/spo.rq -e "https://dbpedia.org/sparql" -v 2> myLog.txt
+corese query-endpoint -q example-file/query/spo.rq -e "https://dbpedia.org/sparql" -v 2> myLog.txt
 ```
 
 ### 7.5. Controlling OWL Auto Import

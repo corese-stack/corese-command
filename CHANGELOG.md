@@ -20,7 +20,9 @@
 - Improved test reliability and code quality.
 - Properly closed input streams, enforced UTF-8 encoding when loading SPARQL queries, and added connect/read timeouts for remote RDF and SPARQL URLs.
 - Fixed missing dot before file extension when exporting SPARQL query results without an explicit extension.
-- Hardened input overwrite protection to also cover SHACL shapes files and output paths resolved with their format extension.
+- Hardened input overwrite protection to also cover SHACL shapes files and output paths resolved with their format extension (including implicit formats in `query`).
+- Fixed `NullPointerException` when reading RDF data from standard input (`stdin`).
+- Improved `--help` output with readable parameter labels, runnable examples, clearer default values, and better parameter error messages.
 
 ## Version 4.6.2 - 2025-08-01
 

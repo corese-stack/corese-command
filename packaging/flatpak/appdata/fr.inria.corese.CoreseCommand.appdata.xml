@@ -112,8 +112,8 @@
         <screenshot>
             <image>
                 https://raw.githubusercontent.com/corese-stack/corese-command/main/packaging/assets/screenshot/query_2.png</image>
-            <caption>Query a local file with xml output</caption>
-            <caption xml:lang="fr">Interroger un fichier local avec une sortie en xml</caption>
+            <caption>Query a local file with json output</caption>
+            <caption xml:lang="fr">Interroger un fichier local avec une sortie en json</caption>
         </screenshot>
         <screenshot>
             <image>
@@ -148,6 +148,8 @@
                     <li>Properly closed input streams, enforced UTF-8 encoding, and added timeouts for remote RDF and SPARQL URLs.</li>
                     <li>Fixed missing dot before file extension when exporting SPARQL query results without an explicit extension.</li>
                     <li>Hardened input overwrite protection to also cover SHACL shapes files and output paths resolved with their format extension.</li>
+                    <li>Fixed NullPointerException when reading RDF data from standard input (stdin).</li>
+                    <li>Improved --help output with readable parameter labels, runnable examples, and clearer parameter error messages.</li>
                     
                     <li xml:lang="fr">Rupture : nettoyage des alias d'options CLI entre les commandes (`--result-format` remplacé par `--output-format` dans `query` ; suppression de `-if`, `-of`, `-sf` et `-ca` ; `-a` remplacé par `-r` dans `query-endpoint` ; `-r` remplacé par `-a` dans `canonicalize` ; `-i` libéré dans `query-endpoint`).</li>
                     <li xml:lang="fr">Refonte majeure du code pour améliorer la qualité et la maintenabilité.</li>
@@ -157,6 +159,8 @@
                     <li xml:lang="fr">Fermeture propre des flux, encodage UTF-8 explicite et timeouts pour les chargements distants RDF et SPARQL.</li>
                     <li xml:lang="fr">Correction de l'oubli du point avant l'extension lors de l'export des résultats SPARQL sans extension explicite.</li>
                     <li xml:lang="fr">Renforcement de la protection contre l'écrasement des fichiers d'entrée (shapes SHACL et chemins résolus avec extension).</li>
+                    <li xml:lang="fr">Correction d'une NullPointerException lors de la lecture de données RDF depuis l'entrée standard (stdin).</li>
+                    <li xml:lang="fr">Amélioration de l'aide `--help` (libellés de paramètres lisibles, exemples exécutables et messages d'erreur plus clairs).</li>
                 </ul>
             </description>
         </release>
