@@ -43,7 +43,7 @@ public class QueryEndpoint extends AbstractCommand {
     private List<String> headers;
 
     @Option(
-            names = {"-a", "-of", "--accept"},
+            names = {"-r", "--accept"},
             description = "Specifies the Accept header value for the HTTP request.",
             arity = "0..")
     private List<String> accepts;
@@ -68,7 +68,7 @@ public class QueryEndpoint extends AbstractCommand {
     private List<String> namedGraph;
 
     @Option(
-            names = {"-i", "--ignore-query-validation"},
+            names = {"--ignore-query-validation"},
             description =
                     "Ignores query validation if set to true. Default value: ${DEFAULT-VALUE}.",
             required = false,

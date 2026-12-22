@@ -21,7 +21,7 @@ import picocli.CommandLine.Option;
 public class Canonicalize extends AbstractInputCommand {
 
     @Option(
-            names = {"-f", "-if", "--input-format"},
+            names = {"-f", "--input-format"},
             description =
                     "Specifies the RDF serialization format of the input file. Available options"
                             + " are: :@|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
@@ -30,7 +30,7 @@ public class Canonicalize extends AbstractInputCommand {
     private RdfInputFormat inputFormat;
 
     @Option(
-            names = {"-a", "-ca", "-r", "-of", "--canonical-algo"},
+            names = {"-a", "--canonical-algo"},
             required = true,
             description =
                     "Specifies the canonicalization algorithm to be applied to the input file."
@@ -45,6 +45,8 @@ public class Canonicalize extends AbstractInputCommand {
     public Integer call() {
 
         super.call();
+
+        this.checkOutputDoesNotOverwrite(this.inputsRdfData, this.canonicalAlgo);
 
         try {
             // Create data graph

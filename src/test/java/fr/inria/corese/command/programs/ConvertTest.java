@@ -69,7 +69,7 @@ class ConvertTest {
         String pathOutBeatlesXML = resultPath.resolve("ttl.beatles.rdf").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTTL, "-of", "RDFXML", "-o", pathOutBeatlesXML);
+                cmd.execute("-i", pathInputBeatlesTTL, "-r", "RDFXML", "-o", pathOutBeatlesXML);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -87,7 +87,7 @@ class ConvertTest {
         String pathOutBeatlesJSON = resultPath.resolve("ttl.beatles.jsonld").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTTL, "-of", "JSONLD", "-o", pathOutBeatlesJSON);
+                cmd.execute("-i", pathInputBeatlesTTL, "-r", "JSONLD", "-o", pathOutBeatlesJSON);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -105,7 +105,7 @@ class ConvertTest {
         String pathOutBeatlesTRIG = resultPath.resolve("ttl.beatles.trig").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTTL, "-of", "TRIG", "-o", pathOutBeatlesTRIG);
+                cmd.execute("-i", pathInputBeatlesTTL, "-r", "TRIG", "-o", pathOutBeatlesTRIG);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -123,7 +123,7 @@ class ConvertTest {
         String pathOutBeatlesTTL = resultPath.resolve("ttl.beatles.ttl").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTTL, "-of", "TURTLE", "-o", pathOutBeatlesTTL);
+                cmd.execute("-i", pathInputBeatlesTTL, "-r", "TURTLE", "-o", pathOutBeatlesTTL);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -141,7 +141,7 @@ class ConvertTest {
         String pathOutBeatlesNT = resultPath.resolve("ttl.beatles.nt").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTTL, "-of", "NTRIPLES", "-o", pathOutBeatlesNT);
+                cmd.execute("-i", pathInputBeatlesTTL, "-r", "NTRIPLES", "-o", pathOutBeatlesNT);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -159,7 +159,7 @@ class ConvertTest {
         String pathOutBeatlesNQ = resultPath.resolve("ttl.beatles.nq").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTTL, "-of", "NQUADS", "-o", pathOutBeatlesNQ);
+                cmd.execute("-i", pathInputBeatlesTTL, "-r", "NQUADS", "-o", pathOutBeatlesNQ);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -177,7 +177,7 @@ class ConvertTest {
         String pathOutBeatlesXML = resultPath.resolve("rdf.beatles.rdf").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesXML, "-of", "RDFXML", "-o", pathOutBeatlesXML);
+                cmd.execute("-i", pathInputBeatlesXML, "-r", "RDFXML", "-o", pathOutBeatlesXML);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -195,7 +195,7 @@ class ConvertTest {
         String pathOutBeatlesJSON = resultPath.resolve("rdf.beatles.jsonld").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesXML, "-of", "JSONLD", "-o", pathOutBeatlesJSON);
+                cmd.execute("-i", pathInputBeatlesXML, "-r", "JSONLD", "-o", pathOutBeatlesJSON);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -213,7 +213,7 @@ class ConvertTest {
         String pathOutBeatlesTRIG = resultPath.resolve("rdf.beatles.trig").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesXML, "-of", "TRIG", "-o", pathOutBeatlesTRIG);
+                cmd.execute("-i", pathInputBeatlesXML, "-r", "TRIG", "-o", pathOutBeatlesTRIG);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -231,7 +231,7 @@ class ConvertTest {
         String pathOutBeatlesTTL = resultPath.resolve("rdf.beatles.ttl").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesXML, "-of", "TURTLE", "-o", pathOutBeatlesTTL);
+                cmd.execute("-i", pathInputBeatlesXML, "-r", "TURTLE", "-o", pathOutBeatlesTTL);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -249,7 +249,7 @@ class ConvertTest {
         String pathOutBeatlesNT = resultPath.resolve("rdf.beatles.nt").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesXML, "-of", "NTRIPLES", "-o", pathOutBeatlesNT);
+                cmd.execute("-i", pathInputBeatlesXML, "-r", "NTRIPLES", "-o", pathOutBeatlesNT);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -267,7 +267,7 @@ class ConvertTest {
         String pathOutBeatlesNQ = resultPath.resolve("rdf.beatles.nq").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesXML, "-of", "NQUADS", "-o", pathOutBeatlesNQ);
+                cmd.execute("-i", pathInputBeatlesXML, "-r", "NQUADS", "-o", pathOutBeatlesNQ);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -285,7 +285,7 @@ class ConvertTest {
         String pathOutBeatlesXML = resultPath.resolve("trig.beatles.rdf").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTRIG, "-of", "RDFXML", "-o", pathOutBeatlesXML);
+                cmd.execute("-i", pathInputBeatlesTRIG, "-r", "RDFXML", "-o", pathOutBeatlesXML);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -303,7 +303,7 @@ class ConvertTest {
         String pathOutBeatlesJSON = resultPath.resolve("trig.beatles.jsonld").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTRIG, "-of", "JSONLD", "-o", pathOutBeatlesJSON);
+                cmd.execute("-i", pathInputBeatlesTRIG, "-r", "JSONLD", "-o", pathOutBeatlesJSON);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -321,7 +321,7 @@ class ConvertTest {
         String pathOutBeatlesTRIG = resultPath.resolve("trig.beatles.trig").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTRIG, "-of", "TRIG", "-o", pathOutBeatlesTRIG);
+                cmd.execute("-i", pathInputBeatlesTRIG, "-r", "TRIG", "-o", pathOutBeatlesTRIG);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -339,7 +339,7 @@ class ConvertTest {
         String pathOutBeatlesTTL = resultPath.resolve("trig.beatles.ttl").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTRIG, "-of", "TURTLE", "-o", pathOutBeatlesTTL);
+                cmd.execute("-i", pathInputBeatlesTRIG, "-r", "TURTLE", "-o", pathOutBeatlesTTL);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -357,7 +357,7 @@ class ConvertTest {
         String pathOutBeatlesNT = resultPath.resolve("trig.beatles.nt").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTRIG, "-of", "NTRIPLES", "-o", pathOutBeatlesNT);
+                cmd.execute("-i", pathInputBeatlesTRIG, "-r", "NTRIPLES", "-o", pathOutBeatlesNT);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -375,7 +375,7 @@ class ConvertTest {
         String pathOutBeatlesNQ = resultPath.resolve("trig.beatles.nq").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTRIG, "-of", "NQUADS", "-o", pathOutBeatlesNQ);
+                cmd.execute("-i", pathInputBeatlesTRIG, "-r", "NQUADS", "-o", pathOutBeatlesNQ);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -393,7 +393,7 @@ class ConvertTest {
         String pathOutBeatlesXML = resultPath.resolve("jsonld.beatles.rdf").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesJSONLD, "-of", "RDFXML", "-o", pathOutBeatlesXML);
+                cmd.execute("-i", pathInputBeatlesJSONLD, "-r", "RDFXML", "-o", pathOutBeatlesXML);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -412,7 +412,7 @@ class ConvertTest {
 
         int exitCode =
                 cmd.execute(
-                        "-i", pathInputBeatlesJSONLD, "-of", "JSONLD", "-o", pathOutBeatlesJSON);
+                        "-i", pathInputBeatlesJSONLD, "-r", "JSONLD", "-o", pathOutBeatlesJSON);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -430,7 +430,7 @@ class ConvertTest {
         String pathOutBeatlesTRIG = resultPath.resolve("jsonld.beatles.trig").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesJSONLD, "-of", "TRIG", "-o", pathOutBeatlesTRIG);
+                cmd.execute("-i", pathInputBeatlesJSONLD, "-r", "TRIG", "-o", pathOutBeatlesTRIG);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -448,7 +448,7 @@ class ConvertTest {
         String pathOutBeatlesTTL = resultPath.resolve("jsonld.beatles.ttl").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesJSONLD, "-of", "TURTLE", "-o", pathOutBeatlesTTL);
+                cmd.execute("-i", pathInputBeatlesJSONLD, "-r", "TURTLE", "-o", pathOutBeatlesTTL);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -467,7 +467,7 @@ class ConvertTest {
 
         int exitCode =
                 cmd.execute(
-                        "-i", pathInputBeatlesJSONLD, "-of", "NTRIPLES", "-o", pathOutBeatlesNT);
+                        "-i", pathInputBeatlesJSONLD, "-r", "NTRIPLES", "-o", pathOutBeatlesNT);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -485,7 +485,7 @@ class ConvertTest {
         String pathOutBeatlesNQ = resultPath.resolve("jsonld.beatles.nq").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesJSONLD, "-of", "NQUADS", "-o", pathOutBeatlesNQ);
+                cmd.execute("-i", pathInputBeatlesJSONLD, "-r", "NQUADS", "-o", pathOutBeatlesNQ);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -503,7 +503,7 @@ class ConvertTest {
         String pathOutBeatlesXML = resultPath.resolve("nt.beatles.rdf").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNT, "-of", "RDFXML", "-o", pathOutBeatlesXML);
+                cmd.execute("-i", pathInputBeatlesNT, "-r", "RDFXML", "-o", pathOutBeatlesXML);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -521,7 +521,7 @@ class ConvertTest {
         String pathOutBeatlesJSON = resultPath.resolve("nt.beatles.jsonld").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNT, "-of", "JSONLD", "-o", pathOutBeatlesJSON);
+                cmd.execute("-i", pathInputBeatlesNT, "-r", "JSONLD", "-o", pathOutBeatlesJSON);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -539,7 +539,7 @@ class ConvertTest {
         String pathOutBeatlesTRIG = resultPath.resolve("nt.beatles.trig").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNT, "-of", "TRIG", "-o", pathOutBeatlesTRIG);
+                cmd.execute("-i", pathInputBeatlesNT, "-r", "TRIG", "-o", pathOutBeatlesTRIG);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -557,7 +557,7 @@ class ConvertTest {
         String pathOutBeatlesTTL = resultPath.resolve("nt.beatles.ttl").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNT, "-of", "TURTLE", "-o", pathOutBeatlesTTL);
+                cmd.execute("-i", pathInputBeatlesNT, "-r", "TURTLE", "-o", pathOutBeatlesTTL);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -575,7 +575,7 @@ class ConvertTest {
         String pathOutBeatlesNT = resultPath.resolve("nt.beatles.nt").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNT, "-of", "NTRIPLES", "-o", pathOutBeatlesNT);
+                cmd.execute("-i", pathInputBeatlesNT, "-r", "NTRIPLES", "-o", pathOutBeatlesNT);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -593,7 +593,7 @@ class ConvertTest {
         String pathOutBeatlesNQ = resultPath.resolve("nt.beatles.nq").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNT, "-of", "NQUADS", "-o", pathOutBeatlesNQ);
+                cmd.execute("-i", pathInputBeatlesNT, "-r", "NQUADS", "-o", pathOutBeatlesNQ);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -611,7 +611,7 @@ class ConvertTest {
         String pathOutBeatlesXML = resultPath.resolve("nq.beatles.rdf").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNQ, "-of", "RDFXML", "-o", pathOutBeatlesXML);
+                cmd.execute("-i", pathInputBeatlesNQ, "-r", "RDFXML", "-o", pathOutBeatlesXML);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -629,7 +629,7 @@ class ConvertTest {
         String pathOutBeatlesJSON = resultPath.resolve("nq.beatles.jsonld").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNQ, "-of", "JSONLD", "-o", pathOutBeatlesJSON);
+                cmd.execute("-i", pathInputBeatlesNQ, "-r", "JSONLD", "-o", pathOutBeatlesJSON);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -647,7 +647,7 @@ class ConvertTest {
         String pathOutBeatlesTRIG = resultPath.resolve("nq.beatles.trig").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNQ, "-of", "TRIG", "-o", pathOutBeatlesTRIG);
+                cmd.execute("-i", pathInputBeatlesNQ, "-r", "TRIG", "-o", pathOutBeatlesTRIG);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -665,7 +665,7 @@ class ConvertTest {
         String pathOutBeatlesTTL = resultPath.resolve("nq.beatles.ttl").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNQ, "-of", "TURTLE", "-o", pathOutBeatlesTTL);
+                cmd.execute("-i", pathInputBeatlesNQ, "-r", "TURTLE", "-o", pathOutBeatlesTTL);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -683,7 +683,7 @@ class ConvertTest {
         String pathOutBeatlesNT = resultPath.resolve("nq.beatles.nt").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNQ, "-of", "NTRIPLES", "-o", pathOutBeatlesNT);
+                cmd.execute("-i", pathInputBeatlesNQ, "-r", "NTRIPLES", "-o", pathOutBeatlesNT);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -701,7 +701,7 @@ class ConvertTest {
         String pathOutBeatlesNQ = resultPath.resolve("nq.beatles.nq").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesNQ, "-of", "NQUADS", "-o", pathOutBeatlesNQ);
+                cmd.execute("-i", pathInputBeatlesNQ, "-r", "NQUADS", "-o", pathOutBeatlesNQ);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -719,7 +719,7 @@ class ConvertTest {
         String pathOutBeatlesXML = resultPath.resolve("html.beatles.rdf").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputStringHtml, "-of", "RDFXML", "-o", pathOutBeatlesXML);
+                cmd.execute("-i", pathInputStringHtml, "-r", "RDFXML", "-o", pathOutBeatlesXML);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -737,7 +737,7 @@ class ConvertTest {
         String pathOutBeatlesJSON = resultPath.resolve("html.beatles.jsonld").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputStringHtml, "-of", "JSONLD", "-o", pathOutBeatlesJSON);
+                cmd.execute("-i", pathInputStringHtml, "-r", "JSONLD", "-o", pathOutBeatlesJSON);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -755,7 +755,7 @@ class ConvertTest {
         String pathOutBeatlesTRIG = resultPath.resolve("html.beatles.trig").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputStringHtml, "-of", "TRIG", "-o", pathOutBeatlesTRIG);
+                cmd.execute("-i", pathInputStringHtml, "-r", "TRIG", "-o", pathOutBeatlesTRIG);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -773,7 +773,7 @@ class ConvertTest {
         String pathOutBeatlesTTL = resultPath.resolve("html.beatles.ttl").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputStringHtml, "-of", "TURTLE", "-o", pathOutBeatlesTTL);
+                cmd.execute("-i", pathInputStringHtml, "-r", "TURTLE", "-o", pathOutBeatlesTTL);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -791,7 +791,7 @@ class ConvertTest {
         String pathOutBeatlesNT = resultPath.resolve("html.beatles.nt").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputStringHtml, "-of", "NTRIPLES", "-o", pathOutBeatlesNT);
+                cmd.execute("-i", pathInputStringHtml, "-r", "NTRIPLES", "-o", pathOutBeatlesNT);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -809,7 +809,7 @@ class ConvertTest {
         String pathOutBeatlesNQ = resultPath.resolve("html.beatles.nq").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputStringHtml, "-of", "NQUADS", "-o", pathOutBeatlesNQ);
+                cmd.execute("-i", pathInputStringHtml, "-r", "NQUADS", "-o", pathOutBeatlesNQ);
 
         assertEquals(0, exitCode);
         assertEquals("", out.toString());
@@ -824,7 +824,7 @@ class ConvertTest {
     void testConvertWithSameInputAndOutputPath() {
         String pathInputBeatlesTTL = referencesPath.resolve("beatles.ttl").toString();
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTTL, "-of", "TURTLE", "-o", pathInputBeatlesTTL);
+                cmd.execute("-i", pathInputBeatlesTTL, "-r", "TURTLE", "-o", pathInputBeatlesTTL);
         assertEquals(1, exitCode);
         assertEquals("", out.toString());
         assertTrue(err.toString().trim().contains("Input path cannot be same as output path"));
@@ -836,7 +836,7 @@ class ConvertTest {
         String pathOutBeatlesTTL = resultPath.resolve("ttlbeatles.ttl").toString();
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTTL, "-of", "TURTLE", "-o", pathOutBeatlesTTL);
+                cmd.execute("-i", pathInputBeatlesTTL, "-r", "TURTLE", "-o", pathOutBeatlesTTL);
         assertEquals(1, exitCode);
         assertEquals("", out.toString());
         assertTrue(err.toString().trim().contains("Failed to open RDF data file:"));
@@ -848,7 +848,7 @@ class ConvertTest {
         String pathOutBeatlesTTL = "/invalid/path/for/output.ttl";
 
         int exitCode =
-                cmd.execute("-i", pathInputBeatlesTTL, "-of", "TURTLE", "-o", pathOutBeatlesTTL);
+                cmd.execute("-i", pathInputBeatlesTTL, "-r", "TURTLE", "-o", pathOutBeatlesTTL);
         assertEquals(1, exitCode);
         assertEquals("", out.toString());
         assertTrue(err.toString().trim().contains("Failed to open RDF data file:"));

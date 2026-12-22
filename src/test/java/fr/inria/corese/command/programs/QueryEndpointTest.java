@@ -164,7 +164,7 @@ class QueryEndpointTest {
 
     @Test
     void getQueryTestAcceptHeader() {
-        String[] args = {"-e", serverUrl, "-q", QUERY_SPO, "-m", "get", "-a", "application/json"};
+        String[] args = {"-e", serverUrl, "-q", QUERY_SPO, "-m", "get", "-r", "application/json"};
         int exitCode = cmd.execute(args);
 
         // Asserts
@@ -262,7 +262,7 @@ class QueryEndpointTest {
     @Test
     void postQueryUrlEncodedQueryTestAcceptHeader() {
         String[] args = {
-            "-e", serverUrl, "-q", QUERY_SPO, "-m", "post-urlencoded", "-a", "application/json"
+            "-e", serverUrl, "-q", QUERY_SPO, "-m", "post-urlencoded", "-r", "application/json"
         };
         int exitCode = cmd.execute(args);
 
@@ -355,7 +355,7 @@ class QueryEndpointTest {
     @Test
     void postQueryDirectQueryTestAcceptHeader() {
         String[] args = {
-            "-e", serverUrl, "-q", QUERY_SPO, "-m", "post-direct", "-a", "application/json"
+            "-e", serverUrl, "-q", QUERY_SPO, "-m", "post-direct", "-r", "application/json"
         };
         int exitCode = cmd.execute(args);
 

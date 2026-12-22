@@ -21,7 +21,7 @@ import picocli.CommandLine.Option;
 public class Convert extends AbstractInputCommand {
 
     @Option(
-            names = {"-f", "-if", "--input-format"},
+            names = {"-f", "--input-format"},
             description =
                     "Specifies the RDF serialization format of the input file. Possible"
                             + " values:@|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
@@ -30,7 +30,7 @@ public class Convert extends AbstractInputCommand {
     private RdfInputFormat inputFormat = null;
 
     @Option(
-            names = {"-r", "-of", "--output-format"},
+            names = {"-r", "--output-format"},
             required = true,
             description =
                     "Specifies the RDF serialization format of the output file. Possible"
@@ -43,6 +43,8 @@ public class Convert extends AbstractInputCommand {
     public Integer call() {
 
         super.call();
+
+        this.checkOutputDoesNotOverwrite(this.inputsRdfData, this.outputFormat);
 
         try {
             // Create data graph

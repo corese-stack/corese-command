@@ -23,7 +23,7 @@ import picocli.CommandLine.Option;
 public class Validate extends AbstractInputCommand {
 
     @Option(
-            names = {"-f", "-if", "--input-format"},
+            names = {"-f", "--input-format"},
             description =
                     "Specifies the RDF serialization format of the input file. Possible values are:"
                             + " :@|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
@@ -32,7 +32,7 @@ public class Validate extends AbstractInputCommand {
     private RdfInputFormat inputFormat = null;
 
     @Option(
-            names = {"-a", "-sf", "--shapes-format"},
+            names = {"-a", "--shapes-format"},
             description =
                     "Specifies the serialization format of the SHACL shapes. Possible values are:"
                             + " :@|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
@@ -48,7 +48,7 @@ public class Validate extends AbstractInputCommand {
     private String[] shaclShapes;
 
     @Option(
-            names = {"-r", "-of", "--output-format"},
+            names = {"-r", "--output-format"},
             description =
                     "Specifies the serialization format of the validation report. Possible values"
                             + " are: :@|fg(magenta) ${COMPLETION-CANDIDATES}|@. Default value:"
@@ -62,6 +62,9 @@ public class Validate extends AbstractInputCommand {
     public Integer call() {
 
         super.call();
+
+        this.checkOutputDoesNotOverwrite(this.inputsRdfData, this.outputFormat);
+        this.checkOutputDoesNotOverwrite(this.shaclShapes, this.outputFormat);
 
         try {
             // Create data graph

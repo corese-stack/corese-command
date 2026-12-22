@@ -1245,4 +1245,25 @@ class QueryTest {
         assertEquals(0, exitCode);
         assertTrue(compareFiles(pathRefMultiFile, pathResMultiFile));
     }
+
+    @Test
+    void testDescribeWithoutFormatOutputsTurtle() throws IOException {
+        String input = inputPath.resolve("beatles.ttl").toString();
+        Path outputFile = resultPath.resolve("describe_default_format.ttl");
+
+        int exitCode =
+                cmd.execute(
+                        "-i",
+                        input,
+                        "-q",
+                        "DESCRIBE ?s WHERE { ?s ?p ?o } LIMIT 1",
+                        "-o",
+                        outputFile.toString());
+
+        assertEquals(0, exitCode);
+        String content = java.nio.file.Files.readString(outputFile);
+        assertTrue(!content.isBlank());
+        assertTrue(content.contains("."), "Expected Turtle output ending with '.'");
+        assertTrue(err.toString().isEmpty());
+    }
 }
