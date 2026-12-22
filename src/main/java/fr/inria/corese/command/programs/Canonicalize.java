@@ -17,11 +17,18 @@ import picocli.CommandLine.Option;
 @Command(
         name = "canonicalize",
         description = "Canonicalize an RDF file to a specific format.",
-        mixinStandardHelpOptions = true)
+        mixinStandardHelpOptions = true,
+        footer = {
+            "",
+            "Examples:",
+            "  corese canonicalize -i data.ttl",
+            "  corese canonicalize -i data.ttl -a rdfc-1.0-sha384 -o canon.nt"
+        })
 public class Canonicalize extends AbstractInputCommand {
 
     @Option(
             names = {"-f", "--input-format"},
+            paramLabel = "<FORMAT>",
             description =
                     "Specifies the RDF serialization format of the input file. Possible values:"
                             + " @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
@@ -31,6 +38,7 @@ public class Canonicalize extends AbstractInputCommand {
 
     @Option(
             names = {"-a", "--canonical-algo"},
+            paramLabel = "<ALGO>",
             description =
                     "Specifies the canonicalization algorithm to be applied to the input file."
                         + " Possible values: @|fg(magenta) ${COMPLETION-CANDIDATES}|@. The"

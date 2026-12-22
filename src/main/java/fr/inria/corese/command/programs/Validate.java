@@ -19,11 +19,18 @@ import picocli.CommandLine.Option;
 @Command(
         name = "validate",
         description = "Run SHACL validation on an RDF dataset.",
-        mixinStandardHelpOptions = true)
+        mixinStandardHelpOptions = true,
+        footer = {
+            "",
+            "Examples:",
+            "  corese validate -i data.ttl -s shapes.ttl",
+            "  corese validate -i data.ttl -s shapes.ttl -r jsonld -o report.jsonld"
+        })
 public class Validate extends AbstractInputCommand {
 
     @Option(
             names = {"-f", "--input-format"},
+            paramLabel = "<FORMAT>",
             description =
                     "Specifies the RDF serialization format of the input file. Possible values:"
                             + " @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
@@ -33,6 +40,7 @@ public class Validate extends AbstractInputCommand {
 
     @Option(
             names = {"-a", "--shapes-format"},
+            paramLabel = "<FORMAT>",
             description =
                     "Specifies the serialization format of the SHACL shapes. Possible values:"
                             + " @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
@@ -42,6 +50,7 @@ public class Validate extends AbstractInputCommand {
 
     @Option(
             names = {"-s", "--shapes"},
+            paramLabel = "<FILE_OR_URL>",
             description = "Specifies the path or URL of the file containing the SHACL shapes.",
             arity = "1...",
             required = true)
@@ -49,6 +58,7 @@ public class Validate extends AbstractInputCommand {
 
     @Option(
             names = {"-r", "--output-format"},
+            paramLabel = "<FORMAT>",
             description =
                     "Specifies the serialization format of the validation report. Possible values:"
                             + " @|fg(magenta) ${COMPLETION-CANDIDATES}|@. Default value:"

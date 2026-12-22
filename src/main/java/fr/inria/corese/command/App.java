@@ -61,6 +61,19 @@ public final class App implements Runnable {
                     cmd.getErr().println(cmd.getColorScheme().errorText(formatted));
                     return 1;
                 });
+        commandLine.setParameterExceptionHandler(
+                (ex, args) -> {
+                    CommandLine cmd = ex.getCommandLine();
+                    cmd.getErr().println(cmd.getColorScheme().errorText("Error: " + ex.getMessage()));
+                    if (!CommandLine.UnmatchedArgumentException.printSuggestions(ex, cmd.getErr())) {
+                        String commandName =
+                                cmd.getCommandSpec()
+                                        .qualifiedName()
+                                        .replaceFirst("^Corese", "corese");
+                        cmd.getErr().println("Try '" + commandName + " --help' for more information.");
+                    }
+                    return cmd.getCommandSpec().exitCodeOnInvalidInput();
+                });
 
         // Hide the generate-completion command
         CommandLine gen = commandLine.getSubcommands().get("generate-completion");

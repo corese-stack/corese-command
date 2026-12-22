@@ -18,11 +18,21 @@ import fr.inria.corese.command.utils.wrapper.CoreseSparqlResult;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
-@Command(name = "query", description = "Run a SPARQL query.", mixinStandardHelpOptions = true)
+@Command(
+        name = "query",
+        description = "Run a SPARQL query.",
+        mixinStandardHelpOptions = true,
+        footer = {
+            "",
+            "Examples:",
+            "  corese query -i data.ttl -q 'SELECT * WHERE { ?s ?p ?o } LIMIT 10'",
+            "  corese query -i data.ttl -q query.rq -r json -o result.srj"
+        })
 public class Query extends AbstractInputCommand {
 
     @Option(
             names = {"-f", "--input-format"},
+            paramLabel = "<FORMAT>",
             description =
                     "Specifies the RDF serialization format of the input file. Possible values:"
                             + " @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
@@ -32,8 +42,10 @@ public class Query extends AbstractInputCommand {
 
     @Option(
             names = {"-r", "--output-format"},
+            paramLabel = "<FORMAT>",
             description =
-                    "Specifies the format of the result file. Possible values: @|fg(magenta)"
+                    "Specifies the format of the result file (defaults to markdown for SELECT/ASK,"
+                            + " turtle for graph queries). Possible values: @|fg(magenta)"
                             + " ${COMPLETION-CANDIDATES}|@.",
             converter = SparqlOutputFormatConverter.class,
             completionCandidates = SparqlOutputFormatCandidates.class)
@@ -41,6 +53,7 @@ public class Query extends AbstractInputCommand {
 
     @Option(
             names = {"-q", "--query"},
+            paramLabel = "<QUERY>",
             description =
                     "Specifies the SPARQL query string or the path/URL to a .rq file containing the"
                             + " query.",

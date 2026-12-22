@@ -10,7 +10,7 @@ import java.util.Properties;
 public class CoreseVersionProvider implements CommandLine.IVersionProvider {
 
     // Fallback version of Corese-Command
-    private static final String FALLBACK_VERSION = "4.6.2";
+    private static final String FALLBACK_VERSION = "4.7.0";
     public static final String COMMAND_VERSION = loadCommandVersion();
 
     private static String loadCommandVersion() {
@@ -41,7 +41,7 @@ public class CoreseVersionProvider implements CommandLine.IVersionProvider {
     /**
      * Get the version of the core library.
      * 
-     * Format example: "Corese-Core 4.6.2"
+     * Format example: "Corese-Core 4.6.4"
      *
      * @return the version string of the core library
      */

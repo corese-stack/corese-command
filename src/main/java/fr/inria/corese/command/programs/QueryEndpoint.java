@@ -19,37 +19,49 @@ import java.util.List;
 @Command(
         name = "query-endpoint",
         description = "Execute a SPARQL query on a remote endpoint.",
-        mixinStandardHelpOptions = true)
+        mixinStandardHelpOptions = true,
+        footer = {
+            "",
+            "Examples:",
+            "  corese query-endpoint -e http://example.org/sparql -q query.rq",
+            "  corese query-endpoint -e http://example.org/sparql -q 'SELECT * WHERE { ?s ?p ?o } LIMIT 10' -r application/sparql-results+json"
+        })
 public class QueryEndpoint extends AbstractCommand {
 
     @Option(
             names = {"-q", "--query"},
+            paramLabel = "<QUERY>",
             description =
-                    "Specifies the SPARQL query to execute. This can be provided as a URL or a file"
-                            + " path.",
+                    "Specifies the SPARQL query to execute. This can be provided as a string, URL,"
+                            + " or file path.",
             required = false)
     private String queryUrlOrFile;
 
     @Option(
             names = {"-e", "--endpoint"},
+            paramLabel = "<URL>",
             description = "Specifies the SPARQL endpoint URL.",
             required = true)
     private String endpointUrl;
 
     @Option(
             names = {"-H", "--header"},
+            paramLabel = "<HEADER>",
             description = "Adds an HTTP header to the request. Multiple headers can be specified.",
-            arity = "0..")
+            arity = "1..")
     private List<String> headers;
 
     @Option(
             names = {"-r", "--accept"},
-            description = "Specifies the Accept header value for the HTTP request.",
-            arity = "0..")
+            paramLabel = "<MIME>",
+            description =
+                    "Specifies the Accept header value for the HTTP request (default: text/csv).",
+            arity = "1..")
     private List<String> accepts;
 
     @Option(
             names = {"-m", "--request-method"},
+            paramLabel = "<METHOD>",
             description =
                     "Specifies the HTTP request method to use. Possible values: @|fg(magenta)"
                             + " ${COMPLETION-CANDIDATES}|@.")
@@ -57,14 +69,16 @@ public class QueryEndpoint extends AbstractCommand {
 
     @Option(
             names = {"-d", "--default-graph"},
+            paramLabel = "<URI>",
             description = "Specifies the default graph URI. Multiple URIs can be specified.",
-            arity = "0..")
+            arity = "1..")
     private List<String> defaultGraph;
 
     @Option(
             names = {"-n", "--named-graph"},
+            paramLabel = "<URI>",
             description = "Specifies the named graph URI. Multiple URIs can be specified.",
-            arity = "0..")
+            arity = "1..")
     private List<String> namedGraph;
 
     @Option(

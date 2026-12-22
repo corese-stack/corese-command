@@ -17,11 +17,18 @@ import picocli.CommandLine.Option;
 @Command(
         name = "convert",
         description = "Convert an RDF file from one serialization format to another.",
-        mixinStandardHelpOptions = true)
+        mixinStandardHelpOptions = true,
+        footer = {
+            "",
+            "Examples:",
+            "  corese convert -i data.ttl -r jsonld",
+            "  corese convert -i data.ttl -r rdfxml -o output.rdf"
+        })
 public class Convert extends AbstractInputCommand {
 
     @Option(
             names = {"-f", "--input-format"},
+            paramLabel = "<FORMAT>",
             description =
                     "Specifies the RDF serialization format of the input file. Possible"
                             + " values: @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
@@ -31,6 +38,7 @@ public class Convert extends AbstractInputCommand {
 
     @Option(
             names = {"-r", "--output-format"},
+            paramLabel = "<FORMAT>",
             required = true,
             description =
                     "Specifies the RDF serialization format of the output file. Possible"
