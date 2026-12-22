@@ -24,8 +24,8 @@ public class Query extends AbstractInputCommand {
     @Option(
             names = {"-f", "--input-format"},
             description =
-                    "Specifies the RDF serialization format of the input file. Possible values are:"
-                            + " :@|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
+                    "Specifies the RDF serialization format of the input file. Possible values:"
+                            + " @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
             converter = RdfInputFormatConverter.class,
             completionCandidates = RdfInputFormatCandidates.class)
     private RdfInputFormat inputFormat = null;
@@ -33,7 +33,7 @@ public class Query extends AbstractInputCommand {
     @Option(
             names = {"-r", "--output-format"},
             description =
-                    "Specifies the format of the result file. Possible values are: :@|fg(magenta)"
+                    "Specifies the format of the result file. Possible values: @|fg(magenta)"
                             + " ${COMPLETION-CANDIDATES}|@.",
             converter = SparqlOutputFormatConverter.class,
             completionCandidates = SparqlOutputFormatCandidates.class)

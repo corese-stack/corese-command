@@ -51,7 +51,7 @@ public class QueryEndpoint extends AbstractCommand {
     @Option(
             names = {"-m", "--request-method"},
             description =
-                    "Specifies the HTTP request method to use. Possible values are: :@|fg(magenta)"
+                    "Specifies the HTTP request method to use. Possible values: @|fg(magenta)"
                             + " ${COMPLETION-CANDIDATES}|@.")
     private HttpRequestMethod requestMethod;
 

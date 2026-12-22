@@ -23,18 +23,17 @@ public class Canonicalize extends AbstractInputCommand {
     @Option(
             names = {"-f", "--input-format"},
             description =
-                    "Specifies the RDF serialization format of the input file. Available options"
-                            + " are: :@|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
+                    "Specifies the RDF serialization format of the input file. Possible values:"
+                            + " @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
             converter = RdfInputFormatConverter.class,
             completionCandidates = RdfInputFormatCandidates.class)
     private RdfInputFormat inputFormat;
 
     @Option(
             names = {"-a", "--canonical-algo"},
-            required = true,
             description =
                     "Specifies the canonicalization algorithm to be applied to the input file."
-                        + " Available options are: :@|fg(magenta) ${COMPLETION-CANDIDATES}|@. The"
+                        + " Possible values: @|fg(magenta) ${COMPLETION-CANDIDATES}|@. The"
                         + " default algorithm is ${DEFAULT-VALUE}.",
             defaultValue = "rdfc-1.0",
             converter = CanonicalOutputFormatConverter.class,

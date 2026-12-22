@@ -18,15 +18,15 @@ import picocli.CommandLine.Option;
 
 @Command(
         name = "validate",
-        description = "Run SHACL validation on a RDF dataset.",
+        description = "Run SHACL validation on an RDF dataset.",
         mixinStandardHelpOptions = true)
 public class Validate extends AbstractInputCommand {
 
     @Option(
             names = {"-f", "--input-format"},
             description =
-                    "Specifies the RDF serialization format of the input file. Possible values are:"
-                            + " :@|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
+                    "Specifies the RDF serialization format of the input file. Possible values:"
+                            + " @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
             converter = RdfInputFormatConverter.class,
             completionCandidates = RdfInputFormatCandidates.class)
     private RdfInputFormat inputFormat = null;
@@ -34,8 +34,8 @@ public class Validate extends AbstractInputCommand {
     @Option(
             names = {"-a", "--shapes-format"},
             description =
-                    "Specifies the serialization format of the SHACL shapes. Possible values are:"
-                            + " :@|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
+                    "Specifies the serialization format of the SHACL shapes. Possible values:"
+                            + " @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
             converter = RdfInputFormatConverter.class,
             completionCandidates = RdfInputFormatCandidates.class)
     private RdfInputFormat shapesFormat = null;
@@ -50,8 +50,8 @@ public class Validate extends AbstractInputCommand {
     @Option(
             names = {"-r", "--output-format"},
             description =
-                    "Specifies the serialization format of the validation report. Possible values"
-                            + " are: :@|fg(magenta) ${COMPLETION-CANDIDATES}|@. Default value:"
+                    "Specifies the serialization format of the validation report. Possible values:"
+                            + " @|fg(magenta) ${COMPLETION-CANDIDATES}|@. Default value:"
                             + " ${DEFAULT-VALUE}.",
             defaultValue = "TURTLE",
             converter = RdfOutputFormatConverter.class,

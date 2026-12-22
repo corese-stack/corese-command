@@ -24,7 +24,7 @@ public class Convert extends AbstractInputCommand {
             names = {"-f", "--input-format"},
             description =
                     "Specifies the RDF serialization format of the input file. Possible"
-                            + " values:@|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
+                            + " values: @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
             converter = RdfInputFormatConverter.class,
             completionCandidates = RdfInputFormatCandidates.class)
     private RdfInputFormat inputFormat = null;
@@ -34,7 +34,7 @@ public class Convert extends AbstractInputCommand {
             required = true,
             description =
                     "Specifies the RDF serialization format of the output file. Possible"
-                            + " values::@|fg(magenta)${COMPLETION-CANDIDATES}|@.",
+                            + " values: @|fg(magenta) ${COMPLETION-CANDIDATES}|@.",
             converter = RdfOutputFormatConverter.class,
             completionCandidates = RdfOutputFormatCandidates.class)
     private OutputFormat outputFormat;
